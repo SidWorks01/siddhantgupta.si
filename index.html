@@ -62,9 +62,17 @@ h1{font:400 clamp(44px,6.6vw,92px)/.95 "Archivo Black",Impact,sans-serif;letter-
 .talk{top:0;background:radial-gradient(120% 90% at 70% 20%,#6b5a8e,#2c2340 70%)}
 .game{bottom:0;background:linear-gradient(#ff9a5a,#c2507a 34%,#3b3046 34.5%,#262030)}
 .talk video,.game video,.game canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.me{position:absolute;left:50%;top:50%;width:min(66%,72cqh);translate:-50% -50%;animation:float 3.2s ease-in-out infinite;will-change:transform}
-.me img{display:block;width:100%;filter:drop-shadow(0 12px 16px #0008);transition:transform .16s cubic-bezier(.3,1.7,.5,1);will-change:transform}
-.me.say img{transform:rotate(var(--r,3deg)) scale(1.07) translateY(-4px)}
+/* cut-out puppet: photo head split at the lips, jaw flaps with the voice (--o 0..1), flat paper body */
+.me{--o:0;--r:3deg;position:absolute;left:50%;bottom:-7%;width:min(66%,33cqh);translate:-50% 0;animation:float 2.6s ease-in-out infinite}
+.head{position:relative;z-index:2;width:80%;margin:0 auto;transform-origin:50% 100%;transform:rotate(calc(var(--o)*var(--r)))}
+.head img{display:block;width:100%;user-select:none;-webkit-user-drag:none}
+.head .top{position:relative;z-index:2;filter:drop-shadow(0 6px 8px #0005)}
+.head .jaw{position:absolute;left:0;top:100%;z-index:2;transform-origin:62% 0;transform:translateY(calc(var(--o)*42%)) rotate(calc(var(--o)*-4deg));filter:drop-shadow(0 6px 8px #0005)}
+.mouth{position:absolute;z-index:1;left:21%;right:21%;top:97%;height:15%;background:#3a0c10;border-radius:10% 10% 50% 50%/10% 10% 90% 90%;overflow:hidden}
+.mouth::before{content:"";position:absolute;left:10%;right:10%;top:16%;height:24%;background:#f4efe6;border-radius:0 0 40% 40%}
+.mouth::after{content:"";position:absolute;left:28%;right:28%;bottom:-30%;height:60%;background:#c8434e;border-radius:50%}
+.pbody{position:relative;z-index:1;display:block;width:100%;margin-top:-6%}
+.armR{transform-box:view-box;transform-origin:150px 44px;transform:rotate(calc(var(--o)*-14deg))}
 @keyframes float{50%{transform:translateY(-6px) rotate(-1.5deg)}}
 .lamp{position:absolute;right:-10%;top:-20%;width:60%;height:70%;background:radial-gradient(closest-side,#ffd08a55,transparent)}
 .cap{position:absolute;left:6%;right:14%;top:50%;translate:0 -50%;z-index:4;text-align:center;font:400 clamp(20px,8cqw,30px)/1.1 "Archivo Black",sans-serif;text-transform:uppercase;-webkit-text-stroke:5px #000;paint-order:stroke fill;text-shadow:0 3px 0 #000;pointer-events:none}
@@ -162,7 +170,7 @@ dialog.ed::backdrop{background:#170805b3}
   .island,.status{display:none}
   .topbar{top:10px}
 }
-@media(prefers-reduced-motion:reduce){.hint.show,.burst,.me{animation:none}.me img{transition:none}}
+@media(prefers-reduced-motion:reduce){.hint.show,.burst,.me{animation:none}}
 @container (max-width:330px){.topbar b{font-size:18px}.snd{font-size:12px;padding:6px 10px;left:auto;right:52px;translate:none}.rail{gap:10px;bottom:64px}.rail svg{width:24px;height:24px}.meta{right:56px}}
 </style>
 </head>
@@ -241,7 +249,18 @@ const ic={heart:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width
 const feed=document.getElementById('feed');
 feed.innerHTML=REELS.map((r,i)=>`<article class="reel" data-i="${i}" aria-label="Reel ${i+1}: ${esc(r.tab)}">
  <div class="talk"><div class="lamp"></div>
-  <div class="me" aria-hidden="true"><img src="${ME}" alt=""></div>
+  <div class="me" aria-hidden="true">
+   <div class="head"><div class="mouth"></div><img class="top" src="assets/head-top.png" alt=""><img class="jaw" src="assets/head-jaw.png" alt=""></div>
+   <svg class="pbody" viewBox="0 0 200 140">
+    <path d="M48 30Q100 14 152 30L168 140H32Z" fill="#202027"/>
+    <path d="M82 22H118L112 140H88Z" fill="#f1ede6"/>
+    <path d="M82 22L100 64L90 140H66Z M118 22L100 64L110 140H134Z" fill="#2c2c35"/>
+    <polyline points="52,46 28,84 22,48" fill="none" stroke="#202027" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="8" y="8" width="24" height="38" rx="5" fill="#111" stroke="#3a3a44" stroke-width="2" transform="rotate(-10 20 27)"/>
+    <circle cx="22" cy="44" r="9.5" fill="#d9a084"/>
+    <g class="armR"><polyline points="150,46 176,80 188,58" fill="none" stroke="#202027" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/><circle cx="189" cy="54" r="9.5" fill="#d9a084"/></g>
+   </svg>
+  </div>
  </div>
  <div class="game"></div>
  <div class="cap" aria-hidden="true"></div>
@@ -352,7 +371,10 @@ function draw(){if(!W)return;const hz=H*.34;
  coins.textContent=G.coins+' coins'}
 
 /* main loop */
-let last=performance.now(),spent=0,lastWord=-1,prevE=0;
+let last=performance.now(),spent=0,lastWord=-1,prevE=0,jaw=0,jawSet=-1;
+/* how open the jaw is right now: one flap per ~0.2 s of each spoken word, shut between words */
+function mouthOpen(i,e,wi){if(aud[i]&&!talkVid[i]){const [,st,en]=VOICE[i].words[wi];if(e<st||e>en+.02)return 0;const d=Math.max(.08,en-st),f=Math.max(1,Math.round(d/.2));return Math.abs(Math.sin(Math.PI*f*(e-st)/d))}
+ return Math.abs(Math.sin(Math.PI*((e*WPS)%1)))}
 const spentEl=document.getElementById('spent'),fmt=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
 function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;
  if(!document.hidden)spent+=dt;spentEl.textContent=fmt(spent);document.querySelector('.tot').textContent=fmt(spent);
@@ -363,7 +385,8 @@ function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;
   if(e<prevE-1&&cur===0&&!seen.has(1))hint.classList.add('show');prevE=e;
   if(live)t0=now-e*1000;
   const n=words[cur].length,wi=Math.max(0,Math.min(n-1,wordAt(cur,e)));
-  if(wi!==lastWord){lastWord=wi;const g=Math.floor(wi/3)*3;r.querySelector('.cap').innerHTML=words[cur].slice(g,g+3).map((w,k)=>g+k===wi?`<em>${esc(w)}</em>`:esc(w)).join(' ');const me=r.querySelector('.me');if(me){me.style.setProperty('--r',(wi%2?-4:4)+'deg');me.classList.add('say');clearTimeout(me._t);me._t=setTimeout(()=>me.classList.remove('say'),150)}}
+  if(wi!==lastWord){lastWord=wi;const g=Math.floor(wi/3)*3;r.querySelector('.cap').innerHTML=words[cur].slice(g,g+3).map((w,k)=>g+k===wi?`<em>${esc(w)}</em>`:esc(w)).join(' ');const me=r.querySelector('.me');if(me)me.style.setProperty('--r',(wi%2?-3:3)+'deg')}
+  { const me=r.querySelector('.me');if(me){const tgt=paused?0:mouthOpen(cur,e,wi);jaw+=(tgt-jaw)*Math.min(1,dt*28);if(Math.abs(jaw-jawSet)>.01){jawSet=jaw;me.style.setProperty('--o',jaw.toFixed(3))}} }
   r.querySelector('.bar i').style.width=Math.min(100,e/D*100)+'%'}
  requestAnimationFrame(frame)}
 requestAnimationFrame(frame);
