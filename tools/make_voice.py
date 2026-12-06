@@ -37,6 +37,8 @@ SPOKEN = {
     "AI": "A.I.",
     "AI-assisted": "A.I.-assisted",
     "EU": "E.U.",
+    "SaaS": "sass",
+    "DevRel": "Dev-Rel",
 }
 
 

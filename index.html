@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Siddhant Gupta</title>
-<meta name="description" content="Engineer turned marketer. IIT Roorkee, AI research, startups, cold calls. Five reels instead of a résumé, or the text version.">
+<meta name="description" content="Engineer turned marketer. IIT Roorkee, AI research, startups, cold calls. Four reels instead of a résumé, or the text version.">
 <link rel="canonical" href="https://siddhantgupta.si/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://siddhantgupta.si/">
 <meta property="og:title" content="Siddhant Gupta: attention is the new economy">
-<meta property="og:description" content="Engineer turned marketer. Five reels instead of a résumé, or the text version.">
+<meta property="og:description" content="Engineer turned marketer. Four reels instead of a résumé, or the text version.">
 <meta property="og:image" content="https://siddhantgupta.si/assets/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/head.png">
@@ -18,7 +18,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Caveat:wght@700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* VOICE  a cheeky recruiter pitch that knows it is competing with your feed
-   IDEA   a phone playing a split-screen reel: me talking on top, endless-runner gameplay below, five reels of my journey
+   IDEA   a phone playing a split-screen reel: me talking on top, endless-runner gameplay below, four reels of my journey
    PICTURE the phone itself, fully working: status bar, reels UI, word-by-word captions, a live runner game, a receipts sheet
    COLOUR one flat field of notification red, black ink, white phone UI, caption yellow; fixed in both themes
    TYPE   Archivo Black for the headline and captions, Inter for the app UI and body
@@ -214,7 +214,7 @@ dialog.ed::backdrop{background:#170805b3}
   <section class="intro">
     <div>
       <h1><em>Attention</em> is the new economy.</h1>
-      <p class="lede">I'm Siddhant: IIT Roorkee engineer, AI researcher, founder, and a marketer by choice. You weren't going to read a résumé, so here are five reels. Scroll the phone.</p>
+      <p class="lede">I'm Siddhant: IIT Roorkee engineer, AI researcher, founder, and a marketer by choice. You weren't going to read a résumé, so here are four reels. Scroll the phone.</p>
     </div>
     <div class="meter" aria-live="off"><b id="spent">0:00</b><span>of your attention spent on me so far</span></div>
     <ul class="chap" id="chap"></ul>
@@ -254,21 +254,18 @@ dialog.ed::backdrop{background:#170805b3}
 const MEDIA={talk:i=>`media/reel-${i+1}.mp4`,game:i=>`media/game-${i%4+1}.mp4`};
 const ME='assets/head.png';
 const REELS=[
- {tab:'The engineer',caption:'POV: an IIT engineer explains why he walked into marketing. Part 1 of 5.',
-  say:"Okay, give me two seconds. I'm Siddhant. Mechanical engineering, IIT Roorkee. Like every good Indian student with a decent JEE rank, I was supposed to stay on the path. My first product was my JEE notes, sold to classmates. I didn't call it marketing. It was marketing. Swipe up.",
-  receipts:[['Degree','B.Tech, Mechanical & Production Engineering, IIT Roorkee, class of 2026.'],['First sale','A set of JEE prep notes I made and sold to other students.']]},
- {tab:'The researcher',caption:'Detour one: three years of AI research. Part 2 of 5.',
-  say:"First detour: AI. I taught myself machine learning outside my branch. About fifteen papers, six at main conferences, including NeurIPS. Led NLP community work at Cohere Labs. Built a research framework with MIT. I had offers to keep doing research. I said no. I wanted to know if I could sell what I build.",
-  receipts:[['Papers','About 15 papers, 6 at main conferences, including a NeurIPS co-authorship and an oral presentation at AACL.'],['Cohere Labs','Led NLP community work and helped organise more than 50 research talks and paper-reading sessions.'],['MIT','Built a framework that turns natural-language tasks into executable workflows.'],['Observe.AI','Tested how 18 models handled more than 3,000 contact-center transcripts.'],['Portfolio','<a href="https://sidworks01.github.io" target="_blank" rel="noopener">sidworks01.github.io</a>']]},
- {tab:'The founder',caption:'Detour two: building in industries that hate buying software. Part 3 of 5.',
-  say:"Then startups. Entrepreneur First, and products for mechanical design, HVAC, structural steel, hotels and EU compliance. At E.F., HVAC landed two pilots. Most of the rest I shut down myself. Lesson: a working demo is not buying intent. One interested user is not a committed buyer.",
-  receipts:[['Entrepreneur First','Spring 2026 cohort. HVAC software for technicians to log jobs and search their history. I built it end to end and ran sales: 2 SaaS pilots landed.'],['Cadingo','My B.Tech thesis turned startup: plain-English briefs that run parts of a mechanical design workflow. Shelved when buyers gave little sign they would pay.'],['Steel Aid','AI estimation of steel quantities from project inputs. Stopped when the operator stopped following through.'],['Regulara','A platform to collect and review evidence for DORA compliance, co-built. Proposals out now.']]},
- {tab:'The seller',caption:'The part engineers avoid. Part 4 of 5.',
-  say:"At Storbit I did the part engineers avoid. I cold called hotel managers across Bengaluru. About twenty calls in one day. Cold calls mostly went nowhere, so I switched to referrals. Three warm intros, early interest as far as Dubai. Customers rewrite your pitch, if you listen.",
-  receipts:[['Storbit','Guests scan a room QR code and their request goes to the right staff member. I made the cold calls and sent the emails myself.'],['What changed','Cold outreach rarely led to a next step, so I moved to referrals: 3 warm intros and early interest, including from Dubai.'],['See it live','<a href="https://storbit-landing.vercel.app/" target="_blank" rel="noopener">storbit-landing.vercel.app</a>']]},
- {tab:'The marketer',caption:'Now: marketing, on purpose. Part 5 of 5.',
-  say:"Now, marketing. On purpose. I make AI-assisted technical explainers for a developer relations executive, and help run his community. I'm building a short-form series that teaches creators their own AI editing workflow. You just watched five reels about a stranger. That's the job: hold attention, then turn it into something.",
-  receipts:[['DevRel content','AI-assisted technical explainers for a developer relations executive. I pitched him on LinkedIn to reach more developers and now help run his community.'],['Creator series','A short-form series teaching creators to build their own AI video-editing workflow. Collecting the questions creators actually ask.'],['Looking for','Technical growth, product marketing, a founder\'s office role with go-to-market ownership, or a customer-facing founding engineer role. Based in Bengaluru.']]}
+ {tab:"The engineer",caption:"POV: an IIT engineer with two NeurIPS papers walks away from research. Part 1 of 4.",
+  say:"Give me twenty seconds. I'm Siddhant, a mechanical engineer from IIT Roorkee. I taught myself machine learning in first year, started research in second year, and ended up on two NeurIPS papers. Then I turned down research roles and a high-paying corporate job. Sounds dumb, I know. Swipe up.",
+  receipts:[["Engineering", "B.Tech, Mechanical & Production Engineering, IIT Roorkee, class of 2026."], ["Research", "I’ve written about 11 papers, 10 at main conferences, including 2 NeurIPS co-authorships and an oral at AACL. Cohere Labs, MIT, Observe.AI."], ["Full résumé", "<a href=\"https://sidworks01.github.io/Siddhant_Resume_Dec2026.pdf\" target=\"_blank\" rel=\"noopener\">Resume (PDF)</a>"]]},
+ {tab:"The leap",caption:"Why I said no to the safe offers. Part 2 of 4.",
+  say:"Here's why. Engineering college taught me how to build things. It never showed me the other half: selling, marketing, actually running a business. And that's the half I wanted. The fastest way to learn it? Start companies and sell them myself. So I built five products. Most of them, I shut down.",
+  receipts:[["Cadingo", "My B.Tech project, which I turned into a startup. I grew a text-to-CAD tool into a full mechanical design workflow, then shelved it when AI models got much better at 3D modelling."], ["Steel Aid", "I built an AI tool that estimates steel quantities and types from project inputs. I stopped when the operator stopped following through."], ["Regulara", "I co-built an AI-native platform for DORA compliance evidence. An industry veteran tested it end to end; proposals are out."], ["Entrepreneur First and Storbit", "Swipe up. That’s the next reel."]]},
+ {tab:"The seller",caption:"The part engineers avoid. Part 3 of 4.",
+  say:"Then I learned to sell. At Storbit, I cold called hotel managers. I aimed for twenty a day and managed ten to fifteen. At Entrepreneur First, I landed two SaaS pilots. Lesson one: a working demo is not buying intent. And somewhere in all those calls, I figured out what I'm actually good at: content, and keeping customers happy.",
+  receipts:[["Storbit", "Hotel guests scan a QR code in their room and the request goes to the right staff member. I built the app, made the cold calls (aiming for 20 a day, managing 10 to 15) and sent every follow-up email."], ["Entrepreneur First, Spring 2026", "I built a voice-assisted agent for HVAC technicians end to end, ran the cold email and LinkedIn outreach, and set up the CRM behind the follow-ups. I landed 2 SaaS pilots."], ["See Storbit live", "<a href=\"https://storbit-landing.vercel.app/\" target=\"_blank\" rel=\"noopener\">storbit-landing.vercel.app</a>"]]},
+ {tab:"The marketer",caption:"Now: content, on purpose. Part 4 of 4.",
+  say:"So now, I make content. I'm building a creator series on using AI to sharpen your brand. I studied what works on Shorts and started my own channel. And I make technical explainers for a DevRel executive at a major tech company. You just watched four reels about a stranger. That's the job: hold attention, then turn it into something.",
+  receipts:[["Creator series", "I’m building a personal brand around helping creators use AI to strengthen their brand identity. It’s also how I’m building a network of creators and founders."], ["YouTube Shorts", "I studied which niches work, reverse-engineered talking-head editing and animation styles, and saved each as a reusable workflow in Claude Code. Now I use them to make Roblox animation videos."], ["DevRel content", "I make AI-assisted technical explainers for a developer relations executive at a major tech company, and I’m helping him grow his brand on LinkedIn and X."], ["Looking for", "Technical growth, product marketing, a founder’s office role with go-to-market ownership, or a customer-facing founding engineer role. Based in Bengaluru."]]}
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ic={heart:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M12 20s-7-4.4-9-8.6C1.6 8.3 3.6 5 6.8 5c2 0 3.3 1.2 4.2 2.4h2C13.9 6.2 15.2 5 17.2 5c3.2 0 5.2 3.3 3.8 6.4C19 15.6 12 20 12 20z"/></svg>',
