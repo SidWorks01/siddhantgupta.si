@@ -50,6 +50,17 @@ h1 em{font-style:normal;color:var(--cap);-webkit-text-stroke:.075em var(--ink);p
 .doodle p{align-self:flex-end;margin:2px 4px 0 0;font:700 clamp(26px,2.3vw,34px)/1 Caveat,"Comic Sans MS",cursive;transform:rotate(5deg);text-align:right;text-wrap:balance}
 @keyframes wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
 @media(max-width:860px){.doodle{display:none!important}}
+/* "copy for your AI agent": note + arrow + button, right of the phone under the reel buttons */
+.agent{position:absolute;left:calc(100% + 18px);top:61%;z-index:5;display:flex;flex-direction:column;align-items:flex-start}
+.agent[hidden]{display:none}
+.agent p{font:700 clamp(22px,1.9vw,28px)/1.05 Caveat,"Comic Sans MS",cursive;transform:rotate(-3deg);text-wrap:balance;margin:0}
+.agent img{width:88px;height:auto;margin:30px 0 26px 22px;transform:rotate(96deg) scaleY(-1)}
+.aiB{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:8px 16px 8px 12px;border:2px solid var(--ink);border-radius:14px;background:var(--cap);color:var(--ink);font-weight:700;font-size:14px;line-height:1.2;text-align:left;box-shadow:3px 3px 0 var(--ink);transition:transform .08s,box-shadow .08s}
+.aiB:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink)}
+.aiB:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.aiB svg{width:18px;height:18px;flex:none}
+.foot .aiB{min-height:36px;padding:4px 12px 4px 10px;font-size:13px;margin-left:6px;box-shadow:2px 2px 0 var(--ink)}
+@media(max-width:860px){.agent{display:none!important}}
 @media(prefers-reduced-motion:reduce){.doodle img{animation:none}}
 .nav{display:flex;flex-direction:column;gap:10px}
 .nav button{width:48px;height:48px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center}
@@ -189,7 +200,7 @@ dialog.ed::backdrop{background:#170805b3}
 <dialog class="ed" id="ed" aria-labelledby="edname">
   <div class="edbar"><b id="edname"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6"/></svg>siddhant-gupta.md</b>
     <div class="seg" role="group" aria-label="View"><button id="vPrev" aria-pressed="true">Preview</button><button id="vRaw" aria-pressed="false">Markdown</button></div>
-    <button id="edCopy">Copy</button><button id="edClose" aria-label="Close">Close</button></div>
+    <button id="edCopy">Copy</button><button class="edAi" data-ai>Copy for AI</button><button id="edClose" aria-label="Close">Close</button></div>
   <div class="edbody" id="edbody"></div>
 </dialog>
 <main class="wrap">
@@ -200,11 +211,12 @@ dialog.ed::backdrop{background:#170805b3}
     </div>
     <div class="meter" aria-live="off"><b id="spent">0:00</b><span>of your attention spent on me so far</span></div>
     <ul class="chap" id="chap"></ul>
-    <p class="foot">Rather skip the reels? <a href="mailto:writetosiddhant@gmail.com">writetosiddhant@gmail.com</a></p>
+    <p class="foot">Rather skip the reels? <a href="mailto:writetosiddhant@gmail.com">writetosiddhant@gmail.com</a><button class="aiB" id="aiFoot" data-ai hidden>Copy for your AI agent</button></p>
   </section>
   <div class="stage">
     <div class="phone" id="phone">
       <div class="doodle" id="doodle" aria-hidden="true" hidden><img src="assets/arrow.png" alt=""><p>my journey so far</p></div>
+      <div class="agent" id="agent" hidden><p aria-hidden="true">give this to your AI agent and see what it thinks of me</p><img src="assets/arrow.png" alt=""><button class="aiB" data-ai><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 00-2-2H6a2 2 0 00-2 2v11a2 2 0 002 2h2"/></svg>Copy for your AI agent</button></div>
       <div class="screen" id="screen">
         <div class="island"></div>
         <div class="status"><span id="clock">9:41</span><i><svg viewBox="0 0 18 12" fill="#fff"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5" width="3" height="7" rx="1"/><rect x="10" y="2" width="3" height="10" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1" opacity=".4"/></svg><svg viewBox="0 0 26 12"><rect x=".5" y=".5" width="22" height="11" rx="3" fill="none" stroke="#fff" opacity=".5"/><rect x="2" y="2" width="15" height="8" rx="1.5" fill="#fff"/><rect x="24" y="4" width="2" height="4" rx="1" fill="#fff" opacity=".5"/></svg></i></div>
@@ -459,7 +471,8 @@ mount();playCur();soundUI();
 
 /* fit the arrow into the free space right of the phone; hide it when there is too little */
 { const ph=document.getElementById('phone'),dd=document.getElementById('doodle');
-  const fit=()=>{const free=innerWidth-ph.getBoundingClientRect().right;if(free<130||innerWidth<=860){dd.hidden=true;return}dd.hidden=false;dd.style.width=Math.min(300,free-14)+'px'};
+  const ag=document.getElementById('agent'),af=document.getElementById('aiFoot');
+  const fit=()=>{const free=innerWidth-ph.getBoundingClientRect().right,wide=innerWidth>860;dd.hidden=!(wide&&free>=130);if(!dd.hidden)dd.style.width=Math.min(300,free-14)+'px';ag.hidden=!(wide&&free>=200);if(!ag.hidden)ag.style.width=Math.min(260,free-44)+'px';af.hidden=!(wide&&ag.hidden)};
   addEventListener('resize',fit);const phRO=new ResizeObserver(fit);phRO.observe(ph);fit();
 }
 
@@ -479,6 +492,13 @@ document.getElementById('edClose').onclick=()=>ed.close();
 ed.addEventListener('close',()=>{if(paused&&!wasPaused)togglePause();if(location.hash==='#resume')history.replaceState(null,'',location.pathname+location.search);txtB.focus()});
 ed.addEventListener('click',e=>{if(e.target===ed)ed.close()});
 document.getElementById('edCopy').onclick=e=>{const b=e.currentTarget;try{navigator.clipboard.writeText(MD).then(()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1400)},()=>{b.textContent='Copy failed'})}catch(_){b.textContent='Copy failed'}};
+/* copy a ready prompt + the markdown resume for the visitor's AI agent */
+{ const PROMPT="Below is Siddhant Gupta's resume (from siddhantgupta.si). Read it as a hiring manager would.\n\nTell me honestly:\n1. What kind of role and team he'd be strongest in, and why.\n2. His three most convincing strengths, with the evidence.\n3. The biggest gaps or risks, and what you'd ask him in an interview to test them.\n4. A one-line verdict: would you take a call with him?\n\nIf I tell you about my company or the role, judge the fit for that specifically.\n\n---\n\n";
+  document.addEventListener('click',e=>{const b=e.target.closest('[data-ai]');if(!b)return;
+   const label=b.lastChild,orig=label.textContent,done=t=>{label.textContent=t;setTimeout(()=>label.textContent=orig,2200)};
+   try{navigator.clipboard.writeText(PROMPT+MD).then(()=>done('Copied. Paste it into your AI'),()=>done('Copy failed: use the text version'))}catch(_){done('Copy failed: use the text version')}});
+}
+
 const fromHash=()=>{if(location.hash==='#resume')openEd()};addEventListener('hashchange',fromHash);fromHash();
 }
 </script>
