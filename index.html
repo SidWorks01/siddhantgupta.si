@@ -32,6 +32,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 button:focus-visible,a:focus-visible{outline:3px solid var(--cap);outline-offset:2px;border-radius:8px}
 .wrap{height:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(24px,5vw,80px);align-items:center;max-width:1240px;margin:0 auto;padding:24px max(5vw,16px)}
 h1{font:400 clamp(44px,6.6vw,92px)/.95 "Archivo Black",Impact,sans-serif;letter-spacing:-.03em;text-wrap:balance}
+h1 em{font-style:normal;color:var(--cap);-webkit-text-stroke:.075em var(--ink);paint-order:stroke fill;text-shadow:0 .06em 0 var(--ink)}
 .lede{font-size:17px;max-width:30em;margin-top:22px}
 .meter{margin-top:28px;display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
 .meter b{font:400 clamp(40px,4.4vw,60px)/1 "Archivo Black",sans-serif;font-variant-numeric:tabular-nums}
@@ -185,7 +186,7 @@ dialog.ed::backdrop{background:#170805b3}
 <main class="wrap">
   <section class="intro">
     <div>
-      <h1>Attention is the economy.</h1>
+      <h1><em>Attention</em> is the economy.</h1>
       <p class="lede">I'm Siddhant: IIT Roorkee engineer, AI researcher, founder, cold caller, now a marketer on purpose. You weren't going to read a résumé, so here are five reels. Scroll the phone.</p>
     </div>
     <div class="meter" aria-live="off"><b id="spent">0:00</b><span>of your attention spent on me so far</span></div>
