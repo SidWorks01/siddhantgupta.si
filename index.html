@@ -43,14 +43,13 @@ h1 em{font-style:normal;color:var(--cap);-webkit-text-stroke:.075em var(--ink);p
 .foot{margin-top:26px;font-size:14px}
 .foot a{color:inherit;font-weight:700}
 .stage{position:relative;display:flex;align-items:center;gap:16px}
-/* hand-drawn stipple arrow: its own row under the headline, running right into the phone */
-.doodle{position:relative;height:96px;margin:18px calc(-1 * clamp(24px,5vw,80px) - 10px) -6px 0;pointer-events:none}
-.doodle p{position:absolute;left:0;top:10px;font:700 32px/1 Caveat,"Comic Sans MS",cursive;transform:rotate(-6deg);white-space:nowrap}
-.doodle svg{position:absolute;left:250px;top:0;overflow:visible}
-.doodle g{fill:var(--ink);opacity:0;transition:opacity .12s}
-.doodle.drawn g{opacity:1}
+/* hand-drawn brush arrow: its own row under the headline, on the right, tip touching the phone */
+.doodle{position:relative;height:124px;margin:14px calc(-1 * clamp(24px,5vw,80px) - 6px) -8px 0;pointer-events:none}
+.doodle p{position:absolute;left:0;bottom:6px;font:700 32px/1 Caveat,"Comic Sans MS",cursive;transform:rotate(-6deg);white-space:nowrap}
+.doodle img{position:absolute;right:0;top:0;height:100%;width:auto;animation:wipe .9s .5s cubic-bezier(.5,0,.3,1) both}
+@keyframes wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
 @media(max-width:1080px),(max-height:740px){.doodle{display:none}}
-@media(prefers-reduced-motion:reduce){.doodle g{transition:none}}
+@media(prefers-reduced-motion:reduce){.doodle img{animation:none}}
 .nav{display:flex;flex-direction:column;gap:10px}
 .nav button{width:48px;height:48px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center}
 .nav svg{width:22px;height:22px}
@@ -195,7 +194,7 @@ dialog.ed::backdrop{background:#170805b3}
   <section class="intro">
     <div>
       <h1><em>Attention</em> is the economy.</h1>
-      <div class="doodle" id="doodleBox" aria-hidden="true"><p>my journey so far</p><svg id="doodle"></svg></div>
+      <div class="doodle" aria-hidden="true"><p>my journey so far</p><img src="assets/arrow.png" alt=""></div>
       <p class="lede">I'm Siddhant: IIT Roorkee engineer, AI researcher, founder, cold caller, now a marketer on purpose. You weren't going to read a résumé, so here are five reels. Scroll the phone.</p>
     </div>
     <div class="meter" aria-live="off"><b id="spent">0:00</b><span>of your attention spent on me so far</span></div>
@@ -453,24 +452,6 @@ addEventListener('wheel',e=>{if(e.target.closest('.feed,.panel,dialog'))return;c
 const tick=()=>{const d=new Date();document.getElementById('clock').textContent=(d.getHours()%12||12)+':'+String(d.getMinutes()).padStart(2,'0')};tick();setInterval(tick,15000);
 mount();playCur();soundUI();
 
-/* stipple arrow: dots scattered along a looping path, sparse at the tail, dense at the head; drawn at real pixel size */
-{ const box=document.getElementById('doodleBox'),sv=document.getElementById('doodle'),NS='http://www.w3.org/2000/svg';
-  let drawnOnce=false;
-  function drawArrow(){const W=Math.round(box.clientWidth-250),H=box.clientHeight;if(W<120||!H)return;sv.setAttribute('width',W);sv.setAttribute('height',H);sv.setAttribute('viewBox',`0 0 ${W} ${H}`);
-   const cx=Math.min(110,W*.32),y0=30,y1=H*.62;
-   const D=`M2 ${y0}C${cx*.45} ${y0+34} ${cx+8} ${H*.86} ${cx+26} ${H*.55}C${cx+40} ${H*.28} ${cx+6} ${H*.08} ${cx-14} ${H*.3}C${cx-36} ${H*.56} ${cx+10} ${H*.95} ${cx+70} ${H*.86}C${W*.75} ${H*.78} ${W-60} ${y1+4} ${W-4} ${y1}`;
-   const p=document.createElementNS(NS,'path');p.setAttribute('d',D);sv.replaceChildren(p);
-   const L=p.getTotalLength();let sd=11;const rr=()=>(sd=sd*16807%2147483647)/2147483647;
-   const chunks=[];let cur=[];const put=(x,y,t,spread)=>{const n=1+Math.floor(t*2.8);for(let k=0;k<n;k++){if(rr()<(1-t)*.62)continue;const a=rr()*6.283,d=Math.sqrt(rr())*spread;cur.push(`<circle cx="${(x+Math.cos(a)*d).toFixed(1)}" cy="${(y+Math.sin(a)*d).toFixed(1)}" r="${(1.25+t*.75).toFixed(2)}"/>`)}};
-   for(let s=0;s<=L;s+=1.1){const t=s/L,q=p.getPointAtLength(s);put(q.x,q.y,t,1.3+t*3.8);if(cur.length>40){chunks.push(cur);cur=[]}}
-   const a=p.getPointAtLength(L),b=p.getPointAtLength(L-8),ang=Math.atan2(a.y-b.y,a.x-b.x);
-   for(const side of[-1,1]){const th=ang+Math.PI-side*.55;for(let s=0;s<=30;s+=1.05){const t=1-s/70;put(a.x+Math.cos(th)*s,a.y+Math.sin(th)*s,t,1.5+t*2.6)}chunks.push(cur);cur=[]}
-   if(cur.length)chunks.push(cur);
-   const slow=!drawnOnce&&!matchMedia('(prefers-reduced-motion:reduce)').matches,per=1300/chunks.length;
-   sv.innerHTML=chunks.map((c,i)=>`<g style="transition-delay:${slow?(500+i*per).toFixed(0):0}ms">${c.join('')}</g>`).join('');
-   requestAnimationFrame(()=>requestAnimationFrame(()=>{box.classList.add('drawn');drawnOnce=true}))}
-  const arrowRO=new ResizeObserver(drawArrow);arrowRO.observe(box);
-}
 
 /* text version */
 const MD="# Siddhant Gupta\n\nEngineer turned marketer. Bengaluru, India.\n[writetosiddhant@gmail.com](mailto:writetosiddhant@gmail.com) \u00b7 [LinkedIn](https://www.linkedin.com/in/sidworks01) \u00b7 [Research](https://sidworks01.github.io) \u00b7 [Storbit](https://storbit-landing.vercel.app/)\n\nI build the product, sell it myself, and tell people about it.\n\n**Looking for:** technical growth, product marketing, a founder's office role with go-to-market ownership, or a customer-facing founding engineer role.\n\n## Now: marketing\n\n- **DevRel content.** AI-assisted technical explainers for a developer relations executive. I pitched him on LinkedIn to reach more developers, and now help run his community.\n- **Creator series.** A short-form series that teaches creators to build their own AI video-editing workflow. Collecting the questions creators actually ask.\n\n## Sales\n\n- **Storbit** (hotel guest service, Bengaluru). Guests scan a room QR code and their request goes to the right staff member. I made the cold calls, about 20 in one day, and sent the emails myself.\n- Cold outreach rarely led to a next step, so I moved to referrals: 3 warm intros and early interest, including from Dubai.\n\n## Startups\n\n- **Entrepreneur First, Spring 2026: HVAC.** Software for HVAC technicians to log jobs and search their history. Built the SaaS end to end, ran sales, built the CRM and internal knowledge base. **2 SaaS pilots landed.**\n- **Regulara.** A platform to collect and review evidence for DORA compliance, co-built. Workflow tested end to end; proposals out.\n- **Cadingo.** My B.Tech thesis turned startup: plain-English briefs that run parts of a mechanical design workflow. Shelved: a working demo is not buying intent.\n- **Steel Aid.** AI estimation of steel quantities and types from project inputs. Stopped when the operator stopped following through.\n\n## AI research\n\n- About 15 papers, 6 at main conferences, including a **NeurIPS** co-authorship and an oral presentation at **AACL**.\n- **Cohere Labs.** Led NLP community work; helped organise 50+ research talks and paper-reading sessions.\n- **MIT.** Short research collaboration: a framework that turns natural-language tasks into executable workflows.\n- **Observe.AI.** Tested how 18 models handled 3,000+ contact-center transcripts.\n\n## Education\n\n- **B.Tech, Mechanical & Production Engineering, IIT Roorkee**, class of 2026. Taught myself machine learning on the side.\n- First product: JEE prep notes, sold to other students.\n";
