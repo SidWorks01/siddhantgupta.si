@@ -395,7 +395,7 @@ const talkVid=[],tryVideo=(src,box,cb)=>{const v=document.createElement('video')
 REELS.forEach((r,i)=>tryVideo(MEDIA.talk(i),reels[i].querySelector('.talk'),v=>{talkVid[i]=v;aud[i]&&aud[i].pause();soundUI();reels[i].querySelectorAll('.me').forEach(e=>e.remove());if(i===cur)playCur()}));
 /* voiced reels: media/voice-N.mp3 + exact word times from tools/make_voice.py */
 const VOICE=Array.isArray(window.VOICE)?window.VOICE:[];
-const aud=REELS.map((r,i)=>{const d=VOICE[i];if(!d||!d.words||d.words.length!==words[i].length)return null;const a=new Audio(d.src);a.loop=true;a.muted=true;a.preload='auto';return a});
+const aud=REELS.map((r,i)=>{const d=VOICE[i];if(!d||!d.words||d.words.length!==words[i].length)return null;const a=new Audio(d.src);a.loop=true;a.muted=true;a.preload=i===0?'auto':'metadata';return a});
 const snd=document.getElementById('snd');
 const hasSound=i=>!!(talkVid[i]||aud[i]);
 const med=i=>talkVid[i]||aud[i];
@@ -410,7 +410,11 @@ function playCur(){const x=cur<REELS.length&&med(cur);if(!x)return;try{x.current
 /* gameplay: one shared element moves into the active reel */
 /* gameplay: media/game-1..4.mp4, one per reel, cycling; the canvas runner fills any reel without a clip */
 const gameVid=[];const cv=document.createElement('canvas');const coins=document.createElement('div');coins.className='coins';
-REELS.forEach((r,i)=>{const v=tryVideo(MEDIA.game(i),reels[i].querySelector('.game'),v=>{gameVid[i]=v;if(i===cur)mount()});v.preload='auto'});
+const gameEl=[];REELS.forEach((r,i)=>{const v=tryVideo(MEDIA.game(i),reels[i].querySelector('.game'),v=>{gameVid[i]=v;if(i===cur)mount()});v.preload='none';gameEl[i]=v});
+/* load lazily: the reel on screen first, then the next one once it can play */
+const want=k=>{const v=gameEl[k];if(v&&v.preload!=='auto'){v.preload='auto';v.load()}};
+function warm(i){want(i);const v=gameEl[i];if(!v||v.readyState>=3)want(i+1);else v.addEventListener('canplay',()=>want(i+1),{once:true})}
+warm(0);
 function mount(){const g=reels[cur].querySelector('.game');if(!g)return;gameVid.forEach((v,k)=>v&&k!==cur&&v.pause());const gv=gameVid[cur];if(gv){cv.remove();coins.remove();paused||gv.play().catch(()=>{})}else{g.appendChild(cv);g.appendChild(coins);size()}}
 const ctx=cv.getContext('2d');let W=0,H=0;
 function size(){const r=cv.getBoundingClientRect();const d=Math.min(devicePixelRatio||1,2);W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0)}
@@ -484,7 +488,7 @@ function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;
 requestAnimationFrame(frame);
 
 /* active reel */
-function activate(i){if(i===cur)return;const pm=cur<REELS.length&&med(cur);pm&&pm.pause();prevE=0;reels[cur].classList.remove('paused');cur=i;seen.add(i);paused=false;t0=performance.now();lastWord=-1;hint.classList.remove('show');
+function activate(i){if(i===cur)return;const pm=cur<REELS.length&&med(cur);pm&&pm.pause();prevE=0;reels[cur].classList.remove('paused');cur=i;seen.add(i);warm(i);paused=false;t0=performance.now();lastWord=-1;hint.classList.remove('show');
  playCur();soundUI();pauseUI();
  if(cur<REELS.length)mount();
  chap.querySelectorAll('button').forEach((b,k)=>b.setAttribute('aria-current',k===cur))}
