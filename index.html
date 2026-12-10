@@ -218,11 +218,13 @@ dialog.ed::backdrop{background:#170805b3}
 }
 /* phones: two-line headline with the meter tucked beside line two, full-screen text view, compact end card */
 @media(max-width:860px){
-  .wrap{padding-top:18px;width:100%}
-  .intro{display:block}
-  h1{font-size:clamp(26px,7.7vw,36px);text-wrap:wrap}
-  .meter{margin-top:6px;flex-direction:row;align-items:baseline;gap:6px;text-align:left}
-  .meter b{font-size:18px}.meter span{font-size:12px;max-width:none}
+  .txt{top:0;left:0;margin:14px 16px 0}
+  .wrap{padding-top:16px;width:100%}
+  .intro{display:block;position:relative}
+  h1{font-size:clamp(24px,7.2vw,34px);text-wrap:wrap}
+  .meter{position:absolute;right:0;top:50%;translate:0 -50%;margin:0;flex-direction:column;align-items:flex-end;gap:3px;text-align:right}
+  .meter b{font-size:clamp(26px,8vw,34px);line-height:.9}
+  .meter span{font-size:10.5px;font-weight:600;max-width:9.5em;line-height:1.2}
 }
 @media(max-width:600px){
   dialog.ed{width:100vw;height:100svh;max-width:none;max-height:none;border-radius:0}
@@ -238,7 +240,7 @@ dialog.ed::backdrop{background:#170805b3}
   .end a,.end .again{min-height:42px}
 }
 @media(max-width:400px){
-  .txt{font-size:13px;gap:6px;padding:0 12px 0 10px;margin-left:12px}
+  .txt{font-size:13px;gap:6px;padding:0 12px 0 10px}
   .txt .poke{width:32px;margin-top:-9px;left:calc(100% + 5px)}
 }
 @media(prefers-reduced-motion:reduce){.hint.show,.burst,.me{animation:none}}
