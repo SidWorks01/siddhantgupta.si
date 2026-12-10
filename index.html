@@ -267,9 +267,45 @@ dialog.ed::backdrop{background:#170805b3}
 @keyframes rise{from{transform:translateY(0);opacity:1}to{transform:translateY(-120px);opacity:0}}
 .palhint{position:absolute;left:46%;top:-30px;font:700 22px/1 Caveat,cursive;white-space:nowrap;rotate:-8deg;color:var(--ink);transition:opacity .3s}
 .pal.used .palhint{opacity:0}
-@media(max-width:860px){.pal{display:none}}
+/* entrance: climbs up from below the screen, slips, falls, sees stars, then waits for a click */
+.pal .pin{display:block;position:relative}
+.pal.intro{animation:climb 3.4s linear both;transform-origin:50% 100%}
+.pal.intro .palhint,.pal.dizzy .palhint{opacity:0}
+@keyframes climb{
+  0%{transform:translateY(105%);animation-timing-function:ease-out}
+  9%{transform:translateY(70%);animation-timing-function:ease-in-out}
+  14%{transform:translateY(77%);animation-timing-function:ease-out}
+  24%{transform:translateY(40%);animation-timing-function:ease-in-out}
+  29%{transform:translateY(46%);animation-timing-function:ease-out}
+  40%{transform:translateY(8%);animation-timing-function:ease-in-out}
+  45%{transform:translateY(13%);animation-timing-function:ease-out}
+  56%{transform:translateY(-20%);animation-timing-function:ease-in-out}
+  61%{transform:translateY(-22%) rotate(-5deg)}
+  65%{transform:translateY(-19%) rotate(7deg)}
+  69%{transform:translateY(-24%) rotate(-4deg);animation-timing-function:cubic-bezier(.55,0,1,.45)}
+  79%{transform:translateY(4%) rotate(2deg) scale(1.14,.84);animation-timing-function:ease-out}
+  87%{transform:translateY(-7%) scale(.95,1.06);animation-timing-function:ease-in}
+  94%{transform:translateY(1%) scale(1.04,.97)}
+  100%{transform:none}}
+.pal.intro .armL{animation:reachL .5s ease-in-out 4 alternate}
+.pal.intro .armR{animation:reachR .5s ease-in-out 4 alternate}
+.pal .armL{transform-box:view-box;transform-origin:52px 46px}
+@keyframes reachL{from{transform:rotate(30deg)}to{transform:rotate(100deg)}}
+@keyframes reachR{from{transform:rotate(-100deg)}to{transform:rotate(-30deg)}}
+.pal .dizzy{position:absolute;left:14%;right:14%;top:-4%;height:16%;z-index:4;pointer-events:none;opacity:0;transition:opacity .25s}
+.pal.dizzy .dizzy{opacity:1}
+.pal .dizzy i{position:absolute;width:30%;translate:-50% -50%;animation:orbX .45s ease-in-out infinite alternate,orbY .45s ease-in-out -.225s infinite alternate}
+.pal .dizzy i:nth-child(2){animation-delay:-.3s,-.525s}
+.pal .dizzy i:nth-child(3){animation-delay:-.6s,-.825s}
+.pal .dizzy svg{display:block;width:100%;height:auto}
+@keyframes orbX{from{left:0}to{left:100%}}
+@keyframes orbY{from{top:0;scale:.7}to{top:100%;scale:1.1}}
+.pal.dizzy .head{animation:woozy .9s ease-in-out infinite}
+@keyframes woozy{0%,100%{rotate:-7deg}50%{rotate:7deg}}
+@media(max-width:860px){.pal{width:84px;left:10px}.palhint{font-size:19px;left:30%;top:-26px}}
+@media(max-width:520px){.pal{width:62px;left:20px;translate:0 18%}.palhint{font-size:20px;left:72%;top:-16px;color:#fff;text-shadow:0 1px 3px #000c}}
 @media(min-width:861px) and (max-width:1379px){.wrap{padding-left:calc(max(5vw,16px) + 78px)}.pal{width:84px;left:10px}.palhint{font-size:19px;left:30%;top:-26px}}
-@media(prefers-reduced-motion:reduce){.pal .me,.pal .pin.pop,.pal .love .fl{animation:none}}
+@media(prefers-reduced-motion:reduce){.pal .me,.pal .pin.pop,.pal .love .fl,.pal.intro,.pal .armL,.pal .armR,.pal .dizzy i,.pal .head{animation:none}}
 </style>
 </head>
 <body>
@@ -317,7 +353,7 @@ dialog.ed::backdrop{background:#170805b3}
 </main>
 <button class="pal" id="pal" type="button" aria-label="Change Siddhant's expression" data-mood="calm">
  <span class="palhint" aria-hidden="true">click me</span>
- <span class="pin"><span class="me" aria-hidden="true">
+ <span class="pin"><span class="dizzy" aria-hidden="true"><i><svg viewBox="-44 -44 88 82"><path d="M0 -40L11 -13L40 -12L17 6L25 34L0 18L-25 34L-17 6L-40 -12L-11 -13Z" fill="#ffd400" stroke="#1d1d1f" stroke-width="7" stroke-linejoin="round"/></svg></i><i><svg viewBox="-44 -44 88 82"><path d="M0 -40L11 -13L40 -12L17 6L25 34L0 18L-25 34L-17 6L-40 -12L-11 -13Z" fill="#ffd400" stroke="#1d1d1f" stroke-width="7" stroke-linejoin="round"/></svg></i><i><svg viewBox="-44 -44 88 82"><path d="M0 -40L11 -13L40 -12L17 6L25 34L0 18L-25 34L-17 6L-40 -12L-11 -13Z" fill="#ffd400" stroke="#1d1d1f" stroke-width="7" stroke-linejoin="round"/></svg></i></span><span class="me" aria-hidden="true">
   <span class="head" style="display:block"><span class="mouth" style="display:block"></span><img class="top" src="assets/head-top.png" alt=""><img class="jaw" src="assets/head-jaw.png" alt="">
    <svg class="fx" viewBox="0 0 560 519">
     <g class="wow"><path d="M470 90l40-40M500 140l50-14M440 56l14-50" stroke="#1d1d1f" stroke-width="16" stroke-linecap="round"/><text x="520" y="250" font-family="Archivo Black,sans-serif" font-size="110" fill="#ffe14d" stroke="#1d1d1f" stroke-width="10" paint-order="stroke">!</text></g>
@@ -332,8 +368,7 @@ dialog.ed::backdrop{background:#170805b3}
    <path d="M48 30Q100 14 152 30L168 140H32Z" fill="#202027"/>
    <path d="M82 22H118L112 140H88Z" fill="#f1ede6"/>
    <path d="M82 22L100 64L90 140H66Z M118 22L100 64L110 140H134Z" fill="#2c2c35"/>
-   <polyline points="52,46 28,84 22,48" fill="none" stroke="#202027" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/>
-   <circle cx="22" cy="44" r="9.5" fill="#d9a084"/>
+   <g class="armL"><polyline points="52,46 28,84 22,48" fill="none" stroke="#202027" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/><circle cx="22" cy="44" r="9.5" fill="#d9a084"/></g>
    <g class="armR"><polyline points="150,46 176,80 188,58" fill="none" stroke="#202027" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/><circle cx="189" cy="54" r="9.5" fill="#d9a084"/></g>
   </svg>
  </span></span>
@@ -613,7 +648,17 @@ const fromHash=()=>{if(location.hash==='#resume')openEd()};addEventListener('has
 <script>
 { const pal=document.getElementById('pal'),pin=pal.querySelector('.pin');
   const moods=['calm','wow','shades','love','angry','shy','stars'];let k=0;
-  pal.addEventListener('click',()=>{k=(k+1)%moods.length;pal.dataset.mood=moods[k];pal.classList.add('used');
+  /* entrance: climb (straining), lose grip (shocked), land dizzy, then wait for a click */
+  const T=[];const at=(ms,f)=>T.push(setTimeout(f,ms));
+  const endIntro=()=>{T.forEach(clearTimeout);T.length=0;pal.classList.remove('intro','dizzy');pal.dataset.mood=moods[k]};
+  if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
+    pal.dataset.mood='angry';pal.classList.add('intro');
+    at(2100,()=>pal.dataset.mood='wow');
+    at(2700,()=>{pal.dataset.mood='calm';pal.classList.add('dizzy')});
+    at(3400,()=>pal.classList.remove('intro'));
+    at(5400,endIntro);
+  }
+  pal.addEventListener('click',()=>{if(T.length)endIntro();k=(k+1)%moods.length;pal.dataset.mood=moods[k];pal.classList.add('used');
     pin.classList.remove('pop');void pin.offsetWidth;pin.classList.add('pop')}); }
 </script>
 </body>
