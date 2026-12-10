@@ -152,6 +152,7 @@ h1 em{font-style:normal;color:var(--cap);-webkit-text-stroke:.075em var(--ink);p
 .txt svg{width:18px;height:18px;flex:none}
 @media(min-width:861px){.intro{padding-top:60px}}
 .txt:hover{background:#000}
+.mbr{display:none}@media(max-width:860px){.mbr{display:inline}}
 /* red arrow to the right of the text-version button, nudging left toward it */
 .txt .poke{position:absolute;left:calc(100% + 10px);top:50%;width:50px;height:auto;margin-top:-15px;pointer-events:none;animation:poke .9s ease-in-out infinite}
 @keyframes poke{0%,100%{transform:translateX(0)}50%{transform:translateX(12px)}}
@@ -215,6 +216,31 @@ dialog.ed::backdrop{background:#170805b3}
   .island,.status{display:none}
   .topbar{top:10px}
 }
+/* phones: two-line headline with the meter tucked beside line two, full-screen text view, compact end card */
+@media(max-width:860px){
+  .wrap{padding-top:18px;width:100%}
+  .intro{display:block}
+  h1{font-size:clamp(26px,7.7vw,36px);text-wrap:wrap}
+  .meter{margin-top:6px;flex-direction:row;align-items:baseline;gap:6px;text-align:left}
+  .meter b{font-size:18px}.meter span{font-size:12px;max-width:none}
+}
+@media(max-width:600px){
+  dialog.ed{width:100vw;height:100svh;max-width:none;max-height:none;border-radius:0}
+  .edbar{gap:6px 8px;padding:8px 10px 8px 14px}
+  .edbar b{order:-2;flex:1 1 calc(100% - 90px)}
+  #edClose{order:-1}
+  .seg button,.edbar>button{min-height:34px;padding:0 10px}
+  .md{padding-top:22px}
+  .md h1{font-size:30px;padding-right:64px}
+  .md h1+p{padding-right:64px}
+  .pdf{top:20px;font-size:12px}.pdf svg{width:38px;height:47px}
+  .end{padding:56px 18px 16px;gap:8px}
+  .end a,.end .again{min-height:42px}
+}
+@media(max-width:400px){
+  .txt{font-size:13px;gap:6px;padding:0 12px 0 10px;margin-left:12px}
+  .txt .poke{width:32px;margin-top:-9px;left:calc(100% + 5px)}
+}
 @media(prefers-reduced-motion:reduce){.hint.show,.burst,.me{animation:none}}
 @container (max-width:330px){.topbar b{font-size:18px}.snd{font-size:12px;padding:6px 10px;left:auto;right:96px;translate:none}.rail{gap:10px;bottom:64px}.rail svg{width:24px;height:24px}.meta{right:56px}}
 
@@ -256,7 +282,7 @@ dialog.ed::backdrop{background:#170805b3}
 <main class="wrap">
   <section class="intro">
     <div>
-      <h1><em>Attention</em> is the new economy.</h1>
+      <h1><em>Attention</em> is the <br class="mbr">new economy.</h1>
       <p class="lede">I'm Siddhant: IIT Roorkee engineer, AI researcher, founder, and a marketer by choice. You weren't going to read a résumé, so here are four reels. Scroll the phone.</p>
     </div>
     <div class="meter" aria-live="off"><b id="spent">0:00</b><span>of your attention spent on me so far</span></div>
