@@ -152,10 +152,11 @@ h1 em{font-style:normal;color:var(--cap);-webkit-text-stroke:.075em var(--ink);p
 .txt svg{width:18px;height:18px;flex:none}
 @media(min-width:861px){.intro{padding-top:60px}}
 .txt:hover{background:#000}
-/* yellow glow that breathes in and out around the text-version button */
-.txt{animation:glow 2.2s ease-in-out infinite}
-@keyframes glow{0%,100%{box-shadow:0 0 0 0 #ffe14d00,0 0 8px 2px #ffe14d66,0 6px 18px -8px #5a1206}50%{box-shadow:0 0 0 4px #ffe14d55,0 0 30px 12px #ffe14dcc,0 6px 18px -8px #5a1206}}
-@media(prefers-reduced-motion:reduce){.txt{animation:none;box-shadow:0 0 0 3px #ffe14d88,0 0 18px 6px #ffe14d99}}
+/* red arrow to the right of the text-version button, nudging left toward it */
+.txt .poke{position:absolute;left:calc(100% + 10px);top:50%;width:50px;height:auto;margin-top:-15px;pointer-events:none;animation:poke .9s ease-in-out infinite}
+@keyframes poke{0%,100%{transform:translateX(0)}50%{transform:translateX(12px)}}
+@media(prefers-reduced-motion:reduce){.txt .poke{animation:none}}
+@media(max-width:860px){.txt .poke{width:38px;margin-top:-11px;left:calc(100% + 6px)}}
 dialog.ed{margin:auto;border:0;padding:0;width:min(760px,calc(100vw - 32px));height:min(84svh,860px);border-radius:14px;background:#fff;color:#1d1d1f;box-shadow:0 30px 80px -20px #000a;overflow:hidden}
 dialog.ed[open]{display:flex;flex-direction:column}
 /* bouncing arrow: keeps going until the reader reaches the bottom */
@@ -197,7 +198,7 @@ dialog.ed::backdrop{background:#170805b3}
 @media(max-width:860px){
   body{display:flex;flex-direction:column}
   .wrap{height:auto;flex:1;min-height:0}
-  .txt{position:static;align-self:flex-start;margin:12px 16px 0;min-height:40px}
+  .txt{position:relative;align-self:flex-start;margin:12px 16px 0;min-height:40px}
   .wrap{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:14px;padding:14px 16px 16px}
   h1{font-size:clamp(30px,7.4vw,48px)}
   .lede,.chap,.foot{display:none}
@@ -244,7 +245,7 @@ dialog.ed::backdrop{background:#170805b3}
 </style>
 </head>
 <body>
-<button class="txt" id="txt" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 13h8M9 17h6"/></svg>Short on attention? Read it as text</button>
+<button class="txt" id="txt" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 13h8M9 17h6"/></svg>Short on attention? Read it as text<svg class="poke" viewBox="0 0 50 30" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round"><g stroke="#fff" stroke-width="10"><path d="M45 16C35 14 24 15 8 15"/><path d="M17 6 7 15l11 9"/></g><g stroke="#c8000f" stroke-width="5"><path d="M45 16C35 14 24 15 8 15"/><path d="M17 6 7 15l11 9"/></g></svg></button>
 <dialog class="ed" id="ed" aria-labelledby="edname">
   <div class="edbar"><b id="edname"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6"/></svg>siddhant-gupta.md</b>
     <div class="seg" role="group" aria-label="View"><button id="vPrev" aria-pressed="true">Preview</button><button id="vRaw" aria-pressed="false">Markdown</button></div>
