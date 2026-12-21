@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Siddhant Gupta</title>
+<meta name="description" content="Engineer turned marketer. IIT Roorkee, AI research, startups, cold calls. Four reels instead of a résumé, or the text version.">
+<link rel="canonical" href="https://siddhantgupta.si/marketing/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://siddhantgupta.si/marketing/">
+<meta property="og:title" content="Siddhant Gupta: attention is the new economy">
+<meta property="og:description" content="Engineer turned marketer. Four reels instead of a résumé, or the text version.">
+<meta property="og:image" content="https://siddhantgupta.si/marketing/assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/head.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Caveat:wght@700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE  a cheeky recruiter pitch that knows it is competing with your feed
+   IDEA   a phone playing a split-screen reel: me talking on top, endless-runner gameplay below, four reels of my journey
+   PICTURE the phone itself, fully working: status bar, reels UI, word-by-word captions, a live runner game, a receipts sheet
+   COLOUR one flat field of notification red, black ink, white phone UI, caption yellow; fixed in both themes
+   TYPE   Archivo Black for the headline and captions, Inter for the app UI and body
+   LAYOUT laptop: headline and attention meter left, phone right, one screen. phone: compact headline strip, phone screen fills the rest */
+:root{--bg:#ff4a2b;--ink:#170805;--soft:#ffd9cf;--cap:#ffe14d;--app:#000;--ui:#fff;color-scheme:light}
+*{box-sizing:border-box;min-width:0;margin:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow:hidden}
+[hidden]{display:none!important}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--cap);outline-offset:2px;border-radius:8px}
+.wrap{height:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(24px,5vw,80px);align-items:center;max-width:1240px;margin:0 auto;padding:24px max(5vw,16px)}
+h1{font:400 clamp(44px,6.6vw,92px)/.95 "Archivo Black",Impact,sans-serif;letter-spacing:-.03em;text-wrap:balance}
+h1 em{font-style:normal;color:var(--cap);-webkit-text-stroke:.075em var(--ink);paint-order:stroke fill;text-shadow:0 .06em 0 var(--ink)}
+.lede{font-size:17px;max-width:30em;margin-top:22px}
+.meter{margin-top:28px;display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.meter b{font:400 clamp(40px,4.4vw,60px)/1 "Archivo Black",sans-serif;font-variant-numeric:tabular-nums}
+.meter span{font-size:15px;max-width:15em;line-height:1.35}
+.chap{list-style:none;padding:0;margin-top:26px;display:flex;flex-wrap:wrap;gap:8px}
+.chap button{min-height:44px;padding:0 16px;border:2px solid var(--ink);border-radius:999px;font-weight:600;font-size:15px}
+.chap button[aria-current=true]{background:var(--ink);color:var(--bg)}
+.foot{margin-top:26px;font-size:14px}
+.foot a{color:inherit;font-weight:700}
+.stage{position:relative;display:flex;align-items:center;gap:16px}
+/* hand-drawn brush arrow: right of the phone, pointing left into it; JS sizes it to the free space */
+.doodle{position:absolute;left:calc(100% - 8px);top:12%;z-index:5;pointer-events:none;display:flex;flex-direction:column;align-items:flex-start}
+.doodle[hidden]{display:none}
+.doodle img{display:block;width:62%;height:auto;margin:0 0 22px 2px;transform:scaleX(-1) rotate(-12deg);animation:wipe .9s .5s cubic-bezier(.5,0,.3,1) both}
+.doodle p{align-self:flex-end;margin:2px 4px 0 0;font:700 clamp(26px,2.3vw,34px)/1 Caveat,"Comic Sans MS",cursive;transform:rotate(5deg);text-align:right;text-wrap:balance}
+@keyframes wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@media(max-width:860px){.doodle{display:none!important}}
+/* "copy for your AI agent": note + arrow + button, right of the phone under the reel buttons */
+.agent{position:absolute;left:calc(100% + 18px);top:61%;z-index:5;display:flex;flex-direction:column;align-items:flex-start}
+.agent[hidden]{display:none}
+.agent p{font:700 clamp(22px,1.9vw,28px)/1.05 Caveat,"Comic Sans MS",cursive;transform:rotate(-3deg);text-wrap:balance;margin:0}
+.agent img{width:96px;height:auto;margin:34px 0 30px 96px;transform:scaleX(-1) rotate(80deg) scaleY(-1)}
+.aiB{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:8px 16px 8px 12px;border:2px solid var(--ink);border-radius:14px;background:var(--cap);color:var(--ink);font-weight:700;font-size:14px;line-height:1.2;text-align:left;box-shadow:3px 3px 0 var(--ink);transition:transform .08s,box-shadow .08s}
+.aiB:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink)}
+.aiB:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.aiB svg{width:18px;height:18px;flex:none}
+.foot .aiB{min-height:36px;padding:4px 12px 4px 10px;font-size:13px;margin-left:6px;box-shadow:2px 2px 0 var(--ink)}
+@media(max-width:860px){.agent{display:none!important}}
+@media(prefers-reduced-motion:reduce){.doodle img{animation:none}}
+.nav{display:flex;flex-direction:column;gap:10px}
+.nav button{width:48px;height:48px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center}
+.nav svg{width:22px;height:22px}
+/* phone */
+.phone{--h:min(820px,calc(100svh - 48px));height:var(--h);aspect-ratio:9/19.5;background:#111;border-radius:calc(var(--h)*.075);padding:calc(var(--h)*.014);box-shadow:0 0 0 2px #2a2a2a,0 30px 60px -20px #5a1206;position:relative}
+.screen{position:relative;height:100%;border-radius:calc(var(--h)*.062);overflow:hidden;background:var(--app);color:var(--ui);font-size:14px;container-type:size}
+.island{position:absolute;top:10px;left:50%;translate:-50% 0;width:32%;height:26px;border-radius:20px;background:#000;z-index:9}
+.status{position:absolute;inset:0 0 auto;height:46px;display:flex;justify-content:space-between;align-items:center;padding:4px 26px 0 30px;font-weight:600;font-size:15px;z-index:8;pointer-events:none}
+.status i{display:flex;gap:5px;align-items:center}
+.status svg{height:12px}
+.topbar{position:absolute;top:46px;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:0 16px;z-index:7;pointer-events:none}
+.topbar b{font-size:22px;font-weight:800;letter-spacing:-.02em;text-shadow:0 1px 6px #0006}
+.topbar button{pointer-events:auto;width:40px;height:40px;display:grid;place-items:center;filter:drop-shadow(0 1px 3px #0008)}
+.tb{display:flex;font-style:normal}
+.feed{position:absolute;inset:0 0 54px;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none;overscroll-behavior:contain}
+.feed::-webkit-scrollbar{display:none}
+.reel{position:relative;height:100%;scroll-snap-align:start;scroll-snap-stop:always;overflow:hidden}
+.talk,.game{position:absolute;left:0;right:0;height:50%;overflow:hidden}
+.talk{top:0;background:radial-gradient(120% 90% at 70% 20%,#6b5a8e,#2c2340 70%)}
+.game{bottom:0;background:linear-gradient(#ff9a5a,#c2507a 34%,#3b3046 34.5%,#262030)}
+.talk video,.game video,.game canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+/* cut-out puppet: photo head split at the lips, jaw flaps with the voice (--o 0..1), flat paper body */
+.me{--o:0;--r:3deg;position:absolute;left:50%;bottom:-7%;width:min(66%,33cqh);translate:-50% 0;animation:float 2.6s ease-in-out infinite}
+.head{position:relative;z-index:2;width:80%;margin:0 auto;transform-origin:50% 100%;transform:rotate(calc(var(--o)*var(--r)))}
+.head img{display:block;width:100%;user-select:none;-webkit-user-drag:none}
+.head .top{position:relative;z-index:2;filter:drop-shadow(0 6px 8px #0005)}
+.head .jaw{position:absolute;left:0;top:calc(100% - 2px);z-index:2;transform-origin:62% 0;transform:translateY(calc(var(--o)*42%)) rotate(calc(var(--o)*-4deg));filter:drop-shadow(0 6px 8px #0005)}
+.mouth{position:absolute;z-index:1;left:21%;right:21%;top:97%;height:15%;background:#3a0c10;border-radius:10% 10% 50% 50%/10% 10% 90% 90%;overflow:hidden}
+.mouth::before{content:"";position:absolute;left:10%;right:10%;top:16%;height:24%;background:#f4efe6;border-radius:0 0 40% 40%}
+.mouth::after{content:"";position:absolute;left:28%;right:28%;bottom:-30%;height:60%;background:#c8434e;border-radius:50%}
+.pbody{position:relative;z-index:1;display:block;width:100%;margin-top:-6%}
+.armR{transform-box:view-box;transform-origin:150px 44px;transform:rotate(calc(var(--o)*-14deg))}
+@keyframes float{50%{transform:translateY(-6px) rotate(-1.5deg)}}
+.lamp{position:absolute;right:-10%;top:-20%;width:60%;height:70%;background:radial-gradient(closest-side,#ffd08a55,transparent)}
+.cap{position:absolute;left:6%;right:14%;top:50%;translate:0 -50%;z-index:4;text-align:center;font:400 clamp(20px,8cqw,30px)/1.1 "Archivo Black",sans-serif;text-transform:uppercase;-webkit-text-stroke:5px #000;paint-order:stroke fill;text-shadow:0 3px 0 #000;pointer-events:none}
+.cap em{font-style:normal;color:var(--cap)}
+.rail{position:absolute;right:6px;bottom:70px;display:flex;flex-direction:column;gap:14px;align-items:center;z-index:5}
+.rail button{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;font-weight:600;min-width:44px;text-shadow:0 1px 4px #0008}
+.rail svg{width:28px;height:28px;filter:drop-shadow(0 1px 3px #0008)}
+.rail .on svg{fill:#ff3040;stroke:#ff3040}
+.meta{position:absolute;left:12px;right:64px;bottom:14px;z-index:5;text-shadow:0 1px 4px #000a}
+.who{display:flex;align-items:center;gap:8px;font-weight:700}
+.who img{width:30px;height:30px;border-radius:50%;border:1.5px solid #fff;background:#ffd9cf;object-fit:cover}
+.who button{border:1px solid #fffc;border-radius:8px;padding:3px 10px;font-size:13px;font-weight:600}
+.who button.on{background:#fff3}
+.who span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.who button{flex:none}
+.meta p{margin-top:8px;font-size:14px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.meta p.open{display:block}
+.audio{margin-top:8px;font-size:13px;display:flex;gap:6px;align-items:center;white-space:nowrap;overflow:hidden}
+.audio svg{width:14px;flex:none}
+.bar{position:absolute;left:0;right:0;bottom:0;height:2px;background:#fff3;z-index:5}
+.bar i{display:block;height:100%;width:0;background:#fff}
+.burst{position:absolute;width:96px;height:96px;z-index:6;pointer-events:none;animation:pop .8s ease-out forwards}
+@keyframes pop{0%{transform:scale(.3);opacity:0}25%{transform:scale(1.15);opacity:1}70%{transform:scale(1);opacity:1}100%{transform:scale(1) translateY(-40px);opacity:0}}
+.paused::after{content:"";position:absolute;left:50%;top:50%;width:70px;height:70px;translate:-50% -50%;border-radius:50%;background:#0008 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M8 5v14l11-7z'/%3E%3C/svg%3E") center/34px no-repeat;z-index:6}
+.coins{position:absolute;left:12px;top:64px;z-index:3;font-weight:800;font-size:13px;background:#0007;border-radius:12px;padding:2px 10px}
+.snd{position:absolute;top:50px;left:50%;translate:-50% 0;z-index:7;display:flex;gap:6px;align-items:center;background:#000a;color:#fff;font-weight:700;font-size:13px;border-radius:999px;padding:8px 14px;white-space:nowrap}
+.hint{position:absolute;left:50%;bottom:120px;translate:-50% 0;z-index:7;background:#fff;color:#000;font-weight:700;border-radius:999px;padding:8px 16px;font-size:14px;display:flex;gap:6px;align-items:center;opacity:0;transition:opacity .3s;pointer-events:none;white-space:nowrap}
+.hint.show{opacity:1;animation:nudge 1.2s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateY(-8px)}}
+/* end card */
+.end{background:var(--bg);color:var(--ink);display:flex;flex-direction:column;justify-content:safe center;padding:70px 22px 20px;gap:10px;overflow-y:auto}
+.end h2{font:400 clamp(26px,10cqw,36px)/1 "Archivo Black",sans-serif;letter-spacing:-.02em}
+.end p{font-size:15px;line-height:1.4}
+.end a,.end .again{display:flex;justify-content:space-between;align-items:center;min-height:46px;padding:0 14px;border-radius:12px;background:var(--ink);color:#fff;text-decoration:none;font-weight:600;font-size:14px}
+.end a span{opacity:.7;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-left:10px}
+.end .again{background:#fff;color:var(--ink);justify-content:center}
+/* bottom nav */
+.tabs{position:absolute;left:0;right:0;bottom:0;height:54px;background:#000;border-top:1px solid #222;display:flex;justify-content:space-around;align-items:center;z-index:8}
+.tabs svg{width:26px;height:26px}
+.tabs img{width:26px;height:26px;border-radius:50%;background:#ffd9cf;object-fit:cover;border:1.5px solid #fff}
+/* receipts sheet */
+.sheet{position:absolute;inset:0;z-index:20;display:flex;align-items:flex-end;background:#0000;pointer-events:none;transition:background .25s}
+.sheet.open{background:#0007;pointer-events:auto}
+.panel{width:100%;max-height:72%;background:#1c1c1e;border-radius:18px 18px 0 0;padding:10px 16px 18px;overflow-y:auto;translate:0 100%;transition:translate .3s ease}
+.sheet.open .panel{translate:0 0}
+.grab{width:40px;height:4px;border-radius:2px;background:#555;margin:0 auto 10px}
+.panel h3{text-align:center;font-size:15px;font-weight:700;padding-bottom:10px;border-bottom:1px solid #333}
+.cm{display:flex;gap:10px;padding:12px 0}
+.cm img{width:32px;height:32px;border-radius:50%;background:#ffd9cf;object-fit:cover;flex:none}
+.cm b{font-size:13px}.cm small{color:#999;font-size:12px;margin-left:6px}
+.cm p{font-size:14px;line-height:1.4;margin-top:2px}
+.cm a{color:#9cc8ff}
+.pin{color:#999;font-size:12px}
+/* text version: a small markdown editor window */
+.txt{position:fixed;top:18px;left:18px;z-index:30;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px 0 12px;border-radius:999px;background:var(--ink);color:#fff;font-weight:600;font-size:14px;box-shadow:0 6px 18px -8px #5a1206}
+.txt svg{width:18px;height:18px;flex:none}
+@media(min-width:861px){.intro{padding-top:60px}}
+.txt:hover{background:#000}
+.mbr{display:none}@media(max-width:860px){.mbr{display:inline}}
+/* red arrow to the right of the text-version button, nudging left toward it */
+.txt .poke{position:absolute;left:calc(100% + 10px);top:50%;width:50px;height:auto;margin-top:-15px;pointer-events:none;animation:poke .9s ease-in-out infinite}
+@keyframes poke{0%,100%{transform:translateX(0)}50%{transform:translateX(12px)}}
+@media(prefers-reduced-motion:reduce){.txt .poke{animation:none}}
+@media(max-width:860px){.txt .poke{width:38px;margin-top:-11px;left:calc(100% + 6px)}}
+dialog.ed{margin:auto;border:0;padding:0;width:min(760px,calc(100vw - 32px));height:min(84svh,860px);border-radius:14px;background:#fff;color:#1d1d1f;box-shadow:0 30px 80px -20px #000a;overflow:hidden}
+dialog.ed[open]{display:flex;flex-direction:column}
+/* bouncing arrow: keeps going until the reader reaches the bottom */
+.edDown{position:absolute;left:50%;bottom:18px;translate:-50% 0;z-index:3;width:48px;height:48px;border-radius:50%;background:#ffe14d;color:#170805;display:grid;place-items:center;box-shadow:0 0 0 3px #fff,0 8px 20px -6px #0007;animation:hop 1s ease-in-out infinite}
+.edDown svg{width:24px;height:24px}
+.edDown:hover{background:#ffd21a}
+@keyframes hop{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+@media(prefers-reduced-motion:reduce){.edDown{animation:none}}
+dialog.ed::backdrop{background:#170805b3}
+.edbar{display:flex;align-items:center;gap:10px;padding:8px 8px 8px 16px;background:#f2f0ee;border-bottom:1px solid #e2dfdc;flex:none;flex-wrap:wrap}
+.edbar b{font:600 14px/1 ui-monospace,SFMono-Regular,Menlo,monospace;margin-right:auto;display:flex;align-items:center;gap:8px}
+.edbar b svg{width:16px;height:16px}
+.seg{display:flex;background:#e2dfdc;border-radius:9px;padding:3px}
+.seg button,.edbar>button{min-height:36px;padding:0 12px;border-radius:7px;font-size:13px;font-weight:600}
+.seg button[aria-pressed=true]{background:#fff;box-shadow:0 1px 2px #0002}
+.edbar>button:hover{background:#e2dfdc}
+.edbody{flex:1;min-height:0;overflow-y:auto}
+.md{position:relative;max-width:66ch;margin:0 auto;padding:28px clamp(18px,5vw,48px) 48px;font-size:16px;line-height:1.6}
+.md h1{padding-right:84px}
+.pdf{position:absolute;top:24px;right:clamp(18px,5vw,48px);display:flex;flex-direction:column;align-items:center;gap:4px;color:#1d1d1f;font-weight:700;font-size:14px;text-decoration:none}
+.md a.pdf{color:#1d1d1f}
+.pdf svg{width:50px;height:62px;transition:transform .12s}
+.pdf span{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+.pdf:hover svg{transform:translateY(-2px) rotate(-3deg)}
+.pdf:focus-visible{outline:3px solid #c2301a;outline-offset:4px;border-radius:6px}
+.md h1{font:400 34px/1.05 "Archivo Black",sans-serif;letter-spacing:-.02em;margin-bottom:10px}
+.md h2{font-size:19px;font-weight:800;margin:28px 0 8px;padding-bottom:6px;border-bottom:1px solid #ebe8e5}
+.md hr{border:0;border-top:2px dotted #bdb8b3;margin:28px 0 0}
+.md h3{font-size:17px;font-weight:800;margin:26px 0 8px}
+.md blockquote.note{margin:28px 0 8px;padding:18px 20px 6px;border:2px solid #e2b23a;border-left-width:6px;border-radius:10px;background:#fff7dd;color:#8a5d00;font-size:17px}
+.md blockquote.note strong{color:#6e4a00}
+.md mark.gold{color:#8a5d00;font-weight:800;background:linear-gradient(transparent 58%,#ffe39a 58%);padding:0 2px}
+.md .blank{display:inline-block;min-width:4.5em;height:1em;border-bottom:2px dashed #d4a72c;vertical-align:-3px}
+.md p{margin:0 0 12px}.md ul{margin:0 0 12px;padding-left:20px}.md li{margin:0 0 8px}
+.md a{color:#c2301a;font-weight:600;text-decoration-thickness:1px;text-underline-offset:2px}
+.raw{margin:0;padding:20px 0;font:13.5px/1.65 ui-monospace,SFMono-Regular,Menlo,monospace;counter-reset:ln;white-space:pre-wrap;overflow-wrap:anywhere}
+.raw span{display:block;padding:0 20px 0 64px;position:relative}
+.raw span::before{counter-increment:ln;content:counter(ln);position:absolute;left:0;width:44px;text-align:right;color:#aaa}
+@media(max-width:860px){
+  body{display:flex;flex-direction:column}
+  .wrap{height:auto;flex:1;min-height:0}
+  .txt{position:relative;align-self:flex-start;margin:12px 16px 0;min-height:40px}
+  .wrap{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:14px;padding:14px 16px 16px}
+  h1{font-size:clamp(30px,7.4vw,48px)}
+  .lede,.chap,.foot{display:none}
+  .intro{display:flex;justify-content:space-between;align-items:flex-end;gap:16px}
+  .meter{margin:0;flex-direction:column;align-items:flex-end;gap:2px;text-align:right;flex:none}
+  .meter b{font-size:28px}.meter span{font-size:12px;max-width:9em}
+  .stage{justify-content:center;height:100%;min-height:0}
+  .nav{display:none}
+  .phone{--h:min(820px,calc(100svh - 200px))}
+}
+@media(max-width:520px){
+  .phone{--h:auto;height:100%;width:100%;aspect-ratio:auto;padding:0;border-radius:22px;box-shadow:none}
+  .screen{border-radius:22px}
+  .island,.status{display:none}
+  .topbar{top:10px}
+}
+/* phones: two-line headline with the meter tucked beside line two, full-screen text view, compact end card */
+@media(max-width:860px){
+  .txt{top:0;left:0;margin:14px 16px 0}
+  .wrap{padding-top:16px;width:100%}
+  .intro{display:block;position:relative}
+  h1{font-size:clamp(24px,7.2vw,34px);text-wrap:wrap}
+  .meter{position:absolute;right:0;top:50%;translate:0 -50%;margin:0;flex-direction:column;align-items:flex-end;gap:3px;text-align:right}
+  .meter b{font-size:clamp(26px,8vw,34px);line-height:.9}
+  .meter span{font-size:10.5px;font-weight:600;max-width:9.5em;line-height:1.2}
+}
+@media(max-width:600px){
+  dialog.ed{width:100vw;height:100svh;max-width:none;max-height:none;border-radius:0}
+  .edbar{gap:6px 8px;padding:8px 10px 8px 14px}
+  .edbar b{order:-2;flex:1 1 calc(100% - 90px)}
+  #edClose{order:-1}
+  .seg button,.edbar>button{min-height:34px;padding:0 10px}
+  .md{padding-top:22px}
+  .md h1{font-size:30px;padding-right:64px}
+  .md h1+p{padding-right:64px}
+  .pdf{top:20px;font-size:12px}.pdf svg{width:38px;height:47px}
+  .end{padding:56px 18px 16px;gap:8px}
+  .end a,.end .again{min-height:42px}
+}
+@media(max-width:400px){
+  .txt{font-size:13px;gap:6px;padding:0 12px 0 10px}
+  .txt .poke{width:32px;margin-top:-9px;left:calc(100% + 5px)}
+}
+@media(prefers-reduced-motion:reduce){.hint.show,.burst,.me{animation:none}}
+@container (max-width:330px){.topbar b{font-size:18px}.snd{font-size:12px;padding:6px 10px;left:auto;right:96px;translate:none}.rail{gap:10px;bottom:64px}.rail svg{width:24px;height:24px}.meta{right:56px}}
+
+/* bottom-left buddy: the same cut-out puppet; each click cycles its mood (data-mood) */
+.pal{position:fixed;left:clamp(6px,1.6vw,26px);bottom:0;z-index:20;width:clamp(92px,8.6vw,136px);padding:0;translate:0 14%;-webkit-tap-highlight-color:transparent}
+.pal:focus-visible{outline:3px solid var(--ink);outline-offset:4px;border-radius:12px}
+.pal .me{position:relative;left:auto;bottom:auto;width:100%;translate:none}
+.pal .pin{transition:transform .2s}.pal:hover .pin{transform:translateY(-6px)}
+.pal .pin.pop{animation:pop .42s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{30%{transform:scale(1.14,.88)}60%{transform:scale(.94,1.08) translateY(-10px)}}
+.pal .head{transform:rotate(calc(var(--o)*var(--r) + var(--t,0deg)));transition:transform .3s}
+.pal .jaw{transition:transform .25s}
+.pal .fx{position:absolute;left:0;top:0;width:100%;height:auto;z-index:3;overflow:visible;pointer-events:none}
+.pal .fx>g{opacity:0;transition:opacity .2s}
+.pal[data-mood=wow] .me{--o:1}.pal[data-mood=wow] .fx .wow{opacity:1}
+.pal[data-mood=shades] .me{--t:-6deg}.pal[data-mood=shades] .fx .shades{opacity:1}
+.pal[data-mood=love] .me{--o:.35}.pal[data-mood=love] .fx .love{opacity:1}
+.pal[data-mood=angry] .me{--t:3deg}.pal[data-mood=angry] .fx .angry{opacity:1}
+.pal[data-mood=shy] .me{--t:-10deg}.pal[data-mood=shy] .fx .shy{opacity:1}
+.pal[data-mood=stars] .me{--o:.6}.pal[data-mood=stars] .fx .stars{opacity:1}
+.pal .love .fl{animation:rise 1.6s ease-out infinite}.pal .love .fl+.fl{animation-delay:.8s}
+@keyframes rise{from{transform:translateY(0);opacity:1}to{transform:translateY(-120px);opacity:0}}
+.palhint{position:absolute;left:46%;top:-30px;font:700 22px/1 Caveat,cursive;white-space:nowrap;rotate:-8deg;color:var(--ink);transition:opacity .3s}
+.pal.used .palhint{opacity:0}
+/* entrance: climbs up from below the screen, slips, falls, sees stars, then waits for a click */
+.pal .pin{display:block;position:relative}
+.pal.intro{animation:climb 3.4s linear both;transform-origin:50% 100%}
+.pal.intro .palhint,.pal.dizzy .palhint{opacity:0}
+@keyframes climb{
+  0%{transform:translateY(105%);animation-timing-function:ease-out}
+  9%{transform:translateY(70%);animation-timing-function:ease-in-out}
+  14%{transform:translateY(77%);animation-timing-function:ease-out}
+  24%{transform:translateY(40%);animation-timing-function:ease-in-out}
+  29%{transform:translateY(46%);animation-timing-function:ease-out}
+  40%{transform:translateY(8%);animation-timing-function:ease-in-out}
+  45%{transform:translateY(13%);animation-timing-function:ease-out}
+  56%{transform:translateY(-20%);animation-timing-function:ease-in-out}
+  61%{transform:translateY(-22%) rotate(-5deg)}
+  65%{transform:translateY(-19%) rotate(7deg)}
+  69%{transform:translateY(-24%) rotate(-4deg);animation-timing-function:cubic-bezier(.55,0,1,.45)}
+  79%{transform:translateY(4%) rotate(2deg) scale(1.14,.84);animation-timing-function:ease-out}
+  87%{transform:translateY(-7%) scale(.95,1.06);animation-timing-function:ease-in}
+  94%{transform:translateY(1%) scale(1.04,.97)}
+  100%{transform:none}}
+.pal.intro .armL{animation:reachL .5s ease-in-out 4 alternate}
+.pal.intro .armR{animation:reachR .5s ease-in-out 4 alternate}
+.pal .armL{transform-box:view-box;transform-origin:52px 46px}
+@keyframes reachL{from{transform:rotate(30deg)}to{transform:rotate(100deg)}}
+@keyframes reachR{from{transform:rotate(-100deg)}to{transform:rotate(-30deg)}}
+.pal .dizzy{position:absolute;left:14%;right:14%;top:-4%;height:16%;z-index:4;pointer-events:none;opacity:0;transition:opacity .25s}
+.pal.dizzy .dizzy{opacity:1}
+.pal .dizzy i{position:absolute;width:30%;translate:-50% -50%;animation:orbX .45s ease-in-out infinite alternate,orbY .45s ease-in-out -.225s infinite alternate}
+.pal .dizzy i:nth-child(2){animation-delay:-.3s,-.525s}
+.pal .dizzy i:nth-child(3){animation-delay:-.6s,-.825s}
+.pal .dizzy svg{display:block;width:100%;height:auto}
+@keyframes orbX{from{left:0}to{left:100%}}
+@keyframes orbY{from{top:0;scale:.7}to{top:100%;scale:1.1}}
+.pal.dizzy .head{animation:woozy .9s ease-in-out infinite}
+@keyframes woozy{0%,100%{rotate:-7deg}50%{rotate:7deg}}
+@media(max-width:860px){.pal{width:84px;left:10px}.palhint{font-size:19px;left:30%;top:-26px}}
+@media(max-width:520px){.pal{width:62px;left:20px;translate:0 18%}.palhint{font-size:20px;left:72%;top:-16px;color:#fff;text-shadow:0 1px 3px #000c}}
+@media(min-width:861px) and (max-width:1379px){.wrap{padding-left:calc(max(5vw,16px) + 78px)}.pal{width:84px;left:10px}.palhint{font-size:19px;left:30%;top:-26px}}
+@media(prefers-reduced-motion:reduce){.pal .me,.pal .pin.pop,.pal .love .fl,.pal.intro,.pal .armL,.pal .armR,.pal .dizzy i,.pal .head{animation:none}}
+</style>
+</head>
+<body>
+<button class="txt" id="txt" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 13h8M9 17h6"/></svg>Short on attention? Read it as text<svg class="poke" viewBox="0 0 50 30" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round"><g stroke="#fff" stroke-width="10"><path d="M45 16C35 14 24 15 8 15"/><path d="M17 6 7 15l11 9"/></g><g stroke="#c8000f" stroke-width="5"><path d="M45 16C35 14 24 15 8 15"/><path d="M17 6 7 15l11 9"/></g></svg></button>
+<dialog class="ed" id="ed" aria-labelledby="edname">
+  <div class="edbar"><b id="edname"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6"/></svg>siddhant-gupta.md</b>
+    <div class="seg" role="group" aria-label="View"><button id="vPrev" aria-pressed="true">Preview</button><button id="vRaw" aria-pressed="false">Markdown</button></div>
+    <button id="edCopy">Copy</button><button class="edAi" data-ai>Copy for AI</button><button id="edClose" aria-label="Close">Close</button></div>
+  <div class="edbody" id="edbody"></div>
+  <button class="edDown" id="edDown" type="button" aria-label="Scroll down" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v13M6 12l6 6 6-6"/></svg></button>
+</dialog>
+<main class="wrap">
+  <section class="intro">
+    <div>
+      <h1><em>Attention</em> is the <br class="mbr">new economy.</h1>
+      <p class="lede">I'm Siddhant: IIT Roorkee engineer, AI researcher, founder, and a marketer by choice. You weren't going to read a résumé, so here are four reels. Scroll the phone.</p>
+    </div>
+    <div class="meter" aria-live="off"><b id="spent">0:00</b><span>of your attention spent on me so far</span></div>
+    <ul class="chap" id="chap"></ul>
+    <p class="foot">Rather skip the reels? <a href="mailto:writetosiddhant@gmail.com">writetosiddhant@gmail.com</a><button class="aiB" id="aiFoot" data-ai hidden>Copy for your AI agent</button></p>
+  </section>
+  <div class="stage">
+    <div class="phone" id="phone">
+      <div class="doodle" id="doodle" aria-hidden="true" hidden><img src="assets/arrow.png" alt=""><p>my journey so far</p></div>
+      <div class="agent" id="agent" hidden><p aria-hidden="true">give this to your AI agent and see what it thinks of me</p><img src="assets/arrow.png" alt=""><button class="aiB" data-ai><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 00-2-2H6a2 2 0 00-2 2v11a2 2 0 002 2h2"/></svg>Copy for your AI agent</button></div>
+      <div class="screen" id="screen">
+        <div class="island"></div>
+        <div class="status"><span id="clock">9:41</span><i><svg viewBox="0 0 18 12" fill="#fff"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5" width="3" height="7" rx="1"/><rect x="10" y="2" width="3" height="10" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1" opacity=".4"/></svg><svg viewBox="0 0 26 12"><rect x=".5" y=".5" width="22" height="11" rx="3" fill="none" stroke="#fff" opacity=".5"/><rect x="2" y="2" width="15" height="8" rx="1.5" fill="#fff"/><rect x="24" y="4" width="2" height="4" rx="1" fill="#fff" opacity=".5"/></svg></i></div>
+        <div class="topbar"><b>Reels</b><i class="tb"><button id="pauseB" aria-label="Pause"><svg viewBox="0 0 24 24" width="24" height="24" fill="#fff"><path id="pauseIc" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg></button><button id="mute" aria-label="Turn sound on"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#fff"/><path id="mutex" d="M17 9l5 6M22 9l-5 6"/></svg></button></i></div>
+        <div class="feed" id="feed" tabindex="0" aria-label="Reels feed. Use up and down arrow keys."></div>
+        <button class="snd" id="snd" hidden><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#fff"/><path d="M17 9l5 6M22 9l-5 6"/></svg>Tap for sound</button>
+        <div class="hint" id="hint"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#000" stroke-width="3"><path d="M12 19V5M5 12l7-7 7 7"/></svg>Swipe up for my next era</div>
+        <nav class="tabs" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M3 11l9-7 9 7v9h-6v-6H9v6H3z"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M12 8v8M8 12h8"/></svg>
+          <svg viewBox="0 0 24 24" fill="#fff"><path d="M4 3h16a1 1 0 011 1v16a1 1 0 01-1 1H4a1 1 0 01-1-1V4a1 1 0 011-1zm6 6v7l6-3.5z"/></svg>
+          <img src="assets/head.png" alt="">
+        </nav>
+        <div class="sheet" id="sheet" aria-hidden="true"><div class="panel" role="dialog" aria-label="Receipts"><div class="grab"></div><h3 id="sheetH">Receipts</h3><div id="sheetB"></div></div></div>
+      </div>
+    </div>
+    <div class="nav"><button id="up" aria-label="Previous reel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 15l7-7 7 7"/></svg></button><button id="down" aria-label="Next reel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 9l7 7 7-7"/></svg></button></div>
+  </div>
+</main>
+<button class="pal" id="pal" type="button" aria-label="Change Siddhant's expression" data-mood="calm">
+ <span class="palhint" aria-hidden="true">click me</span>
+ <span class="pin"><span class="dizzy" aria-hidden="true"><i><svg viewBox="-44 -44 88 82"><path d="M0 -40L11 -13L40 -12L17 6L25 34L0 18L-25 34L-17 6L-40 -12L-11 -13Z" fill="#ffd400" stroke="#1d1d1f" stroke-width="7" stroke-linejoin="round"/></svg></i><i><svg viewBox="-44 -44 88 82"><path d="M0 -40L11 -13L40 -12L17 6L25 34L0 18L-25 34L-17 6L-40 -12L-11 -13Z" fill="#ffd400" stroke="#1d1d1f" stroke-width="7" stroke-linejoin="round"/></svg></i><i><svg viewBox="-44 -44 88 82"><path d="M0 -40L11 -13L40 -12L17 6L25 34L0 18L-25 34L-17 6L-40 -12L-11 -13Z" fill="#ffd400" stroke="#1d1d1f" stroke-width="7" stroke-linejoin="round"/></svg></i></span><span class="me" aria-hidden="true">
+  <span class="head" style="display:block"><span class="mouth" style="display:block"></span><img class="top" src="assets/head-top.png" alt=""><img class="jaw" src="assets/head-jaw.png" alt="">
+   <svg class="fx" viewBox="0 0 560 519">
+    <g class="wow"><path d="M470 90l40-40M500 140l50-14M440 56l14-50" stroke="#1d1d1f" stroke-width="16" stroke-linecap="round"/><text x="520" y="250" font-family="Archivo Black,sans-serif" font-size="110" fill="#ffe14d" stroke="#1d1d1f" stroke-width="10" paint-order="stroke">!</text></g>
+    <g class="shades"><path d="M98 318H462" stroke="#111" stroke-width="12"/><rect x="116" y="296" width="152" height="80" rx="28" fill="#111"/><rect x="292" y="298" width="152" height="80" rx="28" fill="#111"/><path d="M268 326q12-12 24 0" stroke="#111" stroke-width="12" fill="none"/><path d="M140 312l40 0M316 314l40 0" stroke="#fff" stroke-opacity=".45" stroke-width="10" stroke-linecap="round"/></g>
+    <g class="love"><path d="M0 -18C-6 -34 -34 -32 -34 -10C-34 8 -12 20 0 34C12 20 34 8 34 -10C34 -32 6 -34 0 -18Z" transform="translate(190 334) scale(2.1)" fill="#ff2d55" stroke="#fff" stroke-width="6"/><path d="M0 -18C-6 -34 -34 -32 -34 -10C-34 8 -12 20 0 34C12 20 34 8 34 -10C34 -32 6 -34 0 -18Z" transform="translate(368 340) scale(2.1)" fill="#ff2d55" stroke="#fff" stroke-width="6"/><path class="fl" d="M0 -18C-6 -34 -34 -32 -34 -10C-34 8 -12 20 0 34C12 20 34 8 34 -10C34 -32 6 -34 0 -18Z" transform="translate(500 120) scale(.8)" fill="#ff2d55"/><path class="fl" d="M0 -18C-6 -34 -34 -32 -34 -10C-34 8 -12 20 0 34C12 20 34 8 34 -10C34 -32 6 -34 0 -18Z" transform="translate(60 150) scale(.6)" fill="#ff2d55"/></g>
+    <g class="angry"><ellipse cx="280" cy="350" rx="210" ry="170" fill="#ff1a00" opacity=".22"/><path d="M118 258L252 304M308 304L442 258" stroke="#111" stroke-width="28" stroke-linecap="round"/><path d="M40 210q-30-30 0-60q30-30 0-60M520 210q30-30 0-60q-30-30 0-60" stroke="#fff" stroke-opacity=".85" stroke-width="14" fill="none" stroke-linecap="round"/></g>
+    <g class="shy"><ellipse cx="160" cy="430" rx="58" ry="30" fill="#ff5c8a" opacity=".6"/><ellipse cx="410" cy="432" rx="58" ry="30" fill="#ff5c8a" opacity=".6"/><path d="M135 425l18-12M165 428l18-12M385 427l18-12M415 430l18-12" stroke="#fff" stroke-opacity=".8" stroke-width="6" stroke-linecap="round"/></g>
+    <g class="stars"><path d="M0 -40L11 -13L40 -12L17 6L25 34L0 18L-25 34L-17 6L-40 -12L-11 -13Z" transform="translate(186 334) scale(1.9)" fill="#ffd400" stroke="#1d1d1f" stroke-width="7" stroke-linejoin="round"/><path d="M0 -40L11 -13L40 -12L17 6L25 34L0 18L-25 34L-17 6L-40 -12L-11 -13Z" transform="translate(372 340) scale(1.9)" fill="#ffd400" stroke="#1d1d1f" stroke-width="7" stroke-linejoin="round"/></g>
+   </svg>
+  </span>
+  <svg class="pbody" viewBox="0 0 200 140">
+   <path d="M48 30Q100 14 152 30L168 140H32Z" fill="#202027"/>
+   <path d="M82 22H118L112 140H88Z" fill="#f1ede6"/>
+   <path d="M82 22L100 64L90 140H66Z M118 22L100 64L110 140H134Z" fill="#2c2c35"/>
+   <g class="armL"><polyline points="52,46 28,84 22,48" fill="none" stroke="#202027" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/><circle cx="22" cy="44" r="9.5" fill="#d9a084"/></g>
+   <g class="armR"><polyline points="150,46 176,80 188,58" fill="none" stroke="#202027" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/><circle cx="189" cy="54" r="9.5" fill="#d9a084"/></g>
+  </svg>
+ </span></span>
+</button>
+<script src="media/voice.js"></script>
+<script>
+{
+/* Your own footage: drop files into reels/media/ with these names and they replace the stand-ins.
+   media/reel-1.mp4 … reel-5.mp4  you talking (portrait or square, it is cropped to the top half)
+   media/gameplay.mp4             any runner gameplay clip, looped under every reel
+   The captions below double as your recording script. */
+const MEDIA={talk:i=>`media/reel-${i+1}.mp4`,game:i=>`media/game-${i%4+1}.mp4`};
+const ME='assets/head.png';
+const REELS=[
+ {tab:"The engineer",caption:"POV: an IIT engineer with two NeurIPS papers walks away from research. Part 1 of 4.",
+  say:"Give me twenty seconds. I'm Siddhant, a mechanical engineer from IIT Roorkee. I taught myself machine learning in first year, started research in second year, and ended up on two NeurIPS papers. Then I turned down research roles and a high-paying corporate job. Sounds dumb, I know. Swipe up.",
+  receipts:[["Engineering", "B.Tech, Mechanical & Production Engineering, IIT Roorkee, class of 2026."], ["Research", "I’ve written about 11 papers, 10 at main conferences, including 2 NeurIPS co-authorships and an oral at AACL. Cohere Labs, MIT, Observe.AI."], ["Full résumé", "<a href=\"https://sidworks01.github.io/Siddhant_Resume_Dec2026_3.pdf\" target=\"_blank\" rel=\"noopener\">Resume (PDF)</a>"]]},
+ {tab:"The leap",caption:"Why I said no to the safe offers. Part 2 of 4.",
+  say:"Here's why. Engineering college taught me how to build things. It never showed me the other half: selling, marketing, actually running a business. And that's the half I wanted. The fastest way to learn it? Start companies and sell them myself. So I built five products. Most of them, I shut down.",
+  receipts:[["Cadingo", "My B.Tech project, which I turned into a startup. I grew a text-to-CAD tool into a full mechanical design workflow, then shelved it when AI models got much better at 3D modelling. <a href=\"https://cadingo.com\" target=\"_blank\" rel=\"noopener\">cadingo.com</a>"], ["Steel Aid", "I built an AI tool that estimates steel quantities and types from project inputs. I stopped when the operator stopped following through."], ["Regulara", "I co-built an AI-native platform for DORA compliance evidence. An industry veteran tested it end to end; proposals are out."], ["Entrepreneur First and Storbit", "Swipe up. That’s the next reel."]]},
+ {tab:"The seller",caption:"The part engineers avoid. Part 3 of 4.",
+  say:"Then I learned to sell. At Storbit, I cold called hotel managers. I aimed for twenty a day, managed ten to fifteen, and landed three paying customers on proper pilots, all in one month. At Entrepreneur First, I landed two SaaS pilots. Lesson one: a working demo is not buying intent. And somewhere in all those calls, I figured out what I'm actually good at: content, and keeping customers happy.",
+  receipts:[["Storbit", "Hotel guests scan a QR code in their room and the request goes to the right staff member. I built the app, made the cold calls (aiming for 20 a day, managing 8 to 10) and sent every follow-up email. I landed 3 paying customers on proper pilots within one month."], ["Entrepreneur First, Spring 2026", "I built a voice-assisted agent for HVAC technicians end to end, ran the cold email and LinkedIn outreach, and set up the CRM behind the follow-ups. I landed 2 SaaS pilots."], ["See Storbit live", "<a href=\"https://storbit-landing.vercel.app/\" target=\"_blank\" rel=\"noopener\">storbit-landing.vercel.app</a>"]]},
+ {tab:"The marketer",caption:"Now: content, on purpose. Part 4 of 4.",
+  say:"So now, I make content. I'm building a creator series on using AI to sharpen your brand. I studied what works on Shorts and started my own channel. And I make technical explainers for a DevRel executive at a major tech company. You just watched four reels about a stranger. That's the job: hold attention, then turn it into something.",
+  receipts:[["Creator series", "I’m building a personal brand around helping creators use AI to sharpen their brand identity and get the results they’re after. It’s also how I’m building a network of creators and founders, which I believe will help me in the long run."], ["YouTube Shorts", "I studied which niches work, reverse-engineered talking-head, editing and animation styles, and saved each as a reusable workflow in Claude Code. Now I use them to make Roblox animation videos, and I’m learning to tell stories efficiently."], ["DevRel content", "I make AI-assisted technical explainers for a developer relations executive at a major tech company."], ["Looking for", "Technical growth, product marketing, a founder’s office role with go-to-market ownership, or a customer-facing founding engineer role. Based in Bengaluru."]]}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ic={heart:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M12 20s-7-4.4-9-8.6C1.6 8.3 3.6 5 6.8 5c2 0 3.3 1.2 4.2 2.4h2C13.9 6.2 15.2 5 17.2 5c3.2 0 5.2 3.3 3.8 6.4C19 15.6 12 20 12 20z"/></svg>',
+ chat:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M20 12a8 8 0 01-11.6 7.1L4 20l1-4.2A8 8 0 1120 12z"/></svg>',
+ send:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M21 3L10 14M21 3l-7 18-4-7-7-4z"/></svg>',
+ save:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M6 3h12v18l-6-5-6 5z"/></svg>',
+ note:'<svg viewBox="0 0 24 24" fill="#fff"><path d="M9 17a3 3 0 11-2-2.8V4l12-2v13a3 3 0 11-2-2.8V5.4L9 6.8z"/></svg>'};
+const feed=document.getElementById('feed');
+feed.innerHTML=REELS.map((r,i)=>`<article class="reel" data-i="${i}" aria-label="Reel ${i+1}: ${esc(r.tab)}">
+ <div class="talk"><div class="lamp"></div>
+  <div class="me" aria-hidden="true">
+   <div class="head"><div class="mouth"></div><img class="top" src="assets/head-top.png" alt=""><img class="jaw" src="assets/head-jaw.png" alt=""></div>
+   <svg class="pbody" viewBox="0 0 200 140">
+    <path d="M48 30Q100 14 152 30L168 140H32Z" fill="#202027"/>
+    <path d="M82 22H118L112 140H88Z" fill="#f1ede6"/>
+    <path d="M82 22L100 64L90 140H66Z M118 22L100 64L110 140H134Z" fill="#2c2c35"/>
+    <polyline points="52,46 28,84 22,48" fill="none" stroke="#202027" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="8" y="8" width="24" height="38" rx="5" fill="#111" stroke="#3a3a44" stroke-width="2" transform="rotate(-10 20 27)"/>
+    <circle cx="22" cy="44" r="9.5" fill="#d9a084"/>
+    <g class="armR"><polyline points="150,46 176,80 188,58" fill="none" stroke="#202027" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/><circle cx="189" cy="54" r="9.5" fill="#d9a084"/></g>
+   </svg>
+  </div>
+ </div>
+ <div class="game"></div>
+ <div class="cap" aria-hidden="true"></div>
+ <div class="rail">
+  <button class="like" aria-label="Like" aria-pressed="false">${ic.heart}<span>Like</span></button>
+  <button class="rc" aria-label="Open receipts">${ic.chat}<span>${r.receipts.length}</span></button>
+  <button class="share" aria-label="Copy link">${ic.send}<span>Share</span></button>
+  <button class="save" aria-label="Save" aria-pressed="false">${ic.save}<span>Save</span></button>
+ </div>
+ <div class="meta">
+  <div class="who"><img src="${ME}" alt=""><span>siddhant.gupta</span><button class="follow">Follow</button></div>
+  <p>${esc(r.caption)}</p>
+  <div class="audio">${ic.note}<span>Original audio · Siddhant Gupta</span></div>
+ </div>
+ <div class="bar"><i></i></div>
+</article>`).join('')+`<article class="reel end" data-i="${REELS.length}" aria-label="End of reels">
+ <h2>That was <span class="tot">0:00</span> of your attention.</h2>
+ <p>Here's how to get it back. Hiring for technical growth, product marketing, founder's office or a founding engineer? Today's your lucky day.</p>
+ <a href="mailto:writetosiddhant@gmail.com">Email<span>writetosiddhant@gmail.com</span></a>
+ <a href="https://www.linkedin.com/in/sidworks01" target="_blank" rel="noopener">LinkedIn<span>in/sidworks01</span></a>
+ <a href="https://sidworks01.github.io/Siddhant_Resume_Dec2026_3.pdf" target="_blank" rel="noopener">Resume<span>PDF</span></a>
+ <a href="https://storbit-landing.vercel.app/" target="_blank" rel="noopener">Storbit<span>live product</span></a>
+ <button class="again" id="again">Watch again</button>
+</article>`;
+const reels=[...feed.querySelectorAll('.reel')];
+const chap=document.getElementById('chap');
+chap.innerHTML=REELS.map((r,i)=>`<li><button data-go="${i}">${esc(r.tab)}</button></li>`).join('')+`<li><button data-go="${REELS.length}">Hire me</button></li>`;
+const go=i=>{i=Math.max(0,Math.min(reels.length-1,i));feed.scrollTo({top:i*feed.clientHeight,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
+chap.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(+b.dataset.go)});
+document.getElementById('up').onclick=()=>go(cur-1);
+document.getElementById('down').onclick=()=>go(cur+1);
+document.getElementById('again').onclick=()=>go(0);
+
+/* words and timing */
+const WPS=2.7;
+const words=REELS.map(r=>r.say.split(/\s+/));
+let cur=0,t0=performance.now(),paused=false,pauseAt=0,muted=true,seen=new Set([0]);
+const muteB=document.getElementById('mute');muteB.hidden=true;const hint=document.getElementById('hint');
+const talkVid=[],tryVideo=(src,box,cb)=>{const v=document.createElement('video');v.muted=true;v.loop=true;v.playsInline=true;v.preload='metadata';v.src=src;v.addEventListener('loadeddata',()=>{box.appendChild(v);cb&&cb(v)},{once:true});v.addEventListener('error',()=>{},{once:true});return v};
+REELS.forEach((r,i)=>tryVideo(MEDIA.talk(i),reels[i].querySelector('.talk'),v=>{talkVid[i]=v;aud[i]&&aud[i].pause();soundUI();reels[i].querySelectorAll('.me').forEach(e=>e.remove());if(i===cur)playCur()}));
+/* voiced reels: media/voice-N.mp3 + exact word times from tools/make_voice.py */
+const VOICE=Array.isArray(window.VOICE)?window.VOICE:[];
+const aud=REELS.map((r,i)=>{const d=VOICE[i];if(!d||!d.words||d.words.length!==words[i].length)return null;const a=new Audio(d.src);a.loop=true;a.muted=true;a.preload=i===0?'auto':'metadata';return a});
+const snd=document.getElementById('snd');
+const hasSound=i=>!!(talkVid[i]||aud[i]);
+const med=i=>talkVid[i]||aud[i];
+const dur=i=>talkVid[i]&&talkVid[i].duration?talkVid[i].duration:aud[i]?VOICE[i].dur:words[i].length/WPS+1.2;
+let frozen=0;
+const elapsed=()=>{if(paused)return frozen;const m=med(cur);if(m&&!m.paused&&m.readyState>1)return m.currentTime;return (performance.now()-t0)/1000};
+const wordAt=(i,e)=>{if(talkVid[i])return Math.floor(e/dur(i)*words[i].length);if(aud[i]){const w=VOICE[i].words;let k=0;while(k+1<w.length&&w[k+1][1]<=e)k++;return k}return Math.floor(e*WPS)};
+function soundUI(){const any=cur<REELS.length&&hasSound(cur);muteB.hidden=!any;snd.hidden=!(any&&muted);document.getElementById('mutex').style.display=muted?'':'none';muteB.setAttribute('aria-label',muted?'Turn sound on':'Turn sound off')}
+function setMuted(m){muted=m;talkVid.concat(aud).forEach(x=>x&&(x.muted=muted));const x=cur<REELS.length&&med(cur);if(x&&!muted&&!paused&&x.paused){try{x.currentTime=Math.min(elapsed(),dur(cur)-.1)}catch(_){}x.play().catch(()=>{})}soundUI()}
+function playCur(){const x=cur<REELS.length&&med(cur);if(!x)return;try{x.currentTime=0}catch(_){}x.muted=muted;x.play().catch(()=>{})}
+
+/* gameplay: one shared element moves into the active reel */
+/* gameplay: media/game-1..4.mp4, one per reel, cycling; the canvas runner fills any reel without a clip */
+const gameVid=[];const cv=document.createElement('canvas');const coins=document.createElement('div');coins.className='coins';
+const gameEl=[];REELS.forEach((r,i)=>{const v=tryVideo(MEDIA.game(i),reels[i].querySelector('.game'),v=>{gameVid[i]=v;if(i===cur)mount()});v.preload='none';gameEl[i]=v});
+/* load lazily: the reel on screen first, then the next one once it can play */
+const want=k=>{const v=gameEl[k];if(v&&v.preload!=='auto'){v.preload='auto';v.load()}};
+function warm(i){want(i);const v=gameEl[i];if(!v||v.readyState>=3)want(i+1);else v.addEventListener('canplay',()=>want(i+1),{once:true})}
+warm(0);
+function mount(){const g=reels[cur].querySelector('.game');if(!g)return;gameVid.forEach((v,k)=>v&&k!==cur&&v.pause());const gv=gameVid[cur];if(gv){cv.remove();coins.remove();paused||gv.play().catch(()=>{})}else{g.appendChild(cv);g.appendChild(coins);size()}}
+const ctx=cv.getContext('2d');let W=0,H=0;
+function size(){const r=cv.getBoundingClientRect();const d=Math.min(devicePixelRatio||1,2);W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0)}
+const sizer=new ResizeObserver(()=>cv.isConnected&&size());sizer.observe(feed);
+let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const G={z:0,lane:1,x:1,jump:0,objs:[],next:0,coins:0};
+const LW=2.2,CAMH=3.2,CAMD=6;
+function spawn(){const l=Math.floor(rnd()*3),k=rnd();
+ const busy=[0,1,2].filter(m=>m!==l&&G.objs.some(o=>o.lane===m&&o.t==='train'&&o.z+o.len>55)).length;
+ if(k<.42&&busy<2)G.objs.push({t:'train',lane:l,z:80,len:10+rnd()*8,c:['#3f8ccf','#d8483b','#e0b030','#4aa36b'][Math.floor(rnd()*4)]});
+ else if(k<.68)G.objs.push({t:'bar',lane:l,z:80});
+ else for(let j=0;j<5;j++)G.objs.push({t:'coin',lane:l,z:80+j*2.4});
+ G.next=0.75+rnd()*.6}
+function laneFree(l){return !G.objs.some(o=>o.lane===l&&o.t==='train'&&o.z<26&&o.z+o.len>-1)}
+function step(dt){const sp=19;G.z+=sp*dt;G.next-=dt;if(G.next<=0)spawn();
+ G.objs.forEach(o=>o.z-=sp*dt);
+ G.objs=G.objs.filter(o=>{if(o.t==='coin'&&o.z<.6&&o.z>-1&&o.lane===Math.round(G.x)&&G.jump<1.4){G.coins++;return false}return o.z+(o.len||1)>-2});
+ if(!laneFree(G.lane)){const opts=[G.lane-1,G.lane+1,0,1,2].filter(l=>l>=0&&l<3&&laneFree(l));if(opts.length)G.lane=opts[0]}
+ if(G.jump<=0&&G.objs.some(o=>o.t==='bar'&&o.lane===G.lane&&o.z<4.2&&o.z>2.8))G.jv=9;
+ if(G.jv!==undefined){G.jump+=G.jv*dt;G.jv-=26*dt;if(G.jump<=0){G.jump=0;G.jv=undefined}}
+ G.x+=(G.lane-G.x)*Math.min(1,dt*10)}
+function P(x,y,z){const zc=Math.max(z+CAMD,.4),F=(H*.98-H*.34)*CAMD/CAMH;return[W/2+x*F/zc,H*.34+(CAMH-y)*F/zc,F/zc]}
+function quad(a,b,c,d,f){ctx.fillStyle=f;ctx.beginPath();ctx.moveTo(...a);ctx.lineTo(...b);ctx.lineTo(...c);ctx.lineTo(...d);ctx.fill()}
+function draw(){if(!W)return;const hz=H*.34;
+ let g=ctx.createLinearGradient(0,0,0,hz);g.addColorStop(0,'#ff8a4c');g.addColorStop(1,'#d0507a');ctx.fillStyle=g;ctx.fillRect(0,0,W,hz);
+ ctx.fillStyle='#8a3a6a';for(let i=0;i<14;i++){const bw=W/9,bh=hz*(.25+((i*37)%10)/22);ctx.fillRect(i*bw*.8-bw*.4,hz-bh,bw*.7,bh)}
+ ctx.fillStyle='#3b3046';ctx.fillRect(0,hz,W,H-hz);
+ const near=-CAMD+.6,far=90;
+ quad(P(-3.6,0,near).slice(0,2),P(3.6,0,near).slice(0,2),P(3.6,0,far).slice(0,2),P(-3.6,0,far).slice(0,2),'#5a4a52');
+ for(let s=-1;s<=1;s+=2){const x=s*4.4;quad(P(x,0,near).slice(0,2),P(x,0,far).slice(0,2),P(x,4.5,far).slice(0,2),P(x,4.5,near).slice(0,2),s<0?'#2f6f8f':'#7a4f9a');
+  for(let k=0;k<12;k++){const z=k*8-(G.z%8);if(z<near)continue;const a=P(x,.6,z),b=P(x,3.6,z),c=P(x,3.6,z+3),d=P(x,.6,z+3);quad(a.slice(0,2),b.slice(0,2),c.slice(0,2),d.slice(0,2),['#ffd23f','#ff6b6b','#5ee0b0','#fff'][k%4]+'55')}}
+ ctx.strokeStyle='#2a2028';for(let k=0;k<60;k++){const z=k*1.4-(G.z%1.4);if(z<near)continue;const a=P(-3.4,0,z),b=P(3.4,0,z);ctx.lineWidth=Math.max(1,a[2]*.25);ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke()}
+ ctx.strokeStyle='#c9c2cf';for(let l=0;l<3;l++)for(const o of[-.55,.55]){const x=(l-1)*LW+o,a=P(x,0,near),b=P(x,0,far);ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke()}
+ [...G.objs].sort((a,b)=>b.z-a.z).forEach(o=>{const x=(o.lane-1)*LW;if(o.z>far)return;
+  if(o.t==='train'){const z=Math.max(o.z,near),z2=o.z+o.len,w=.98,h=3.3;
+   quad(P(x-w,h,z).slice(0,2),P(x+w,h,z).slice(0,2),P(x+w,h,z2).slice(0,2),P(x-w,h,z2).slice(0,2),'#00000044');
+   const sx=x<0?x+w:x>0?x-w:null;if(sx!==null)quad(P(sx,0,z).slice(0,2),P(sx,h,z).slice(0,2),P(sx,h,z2).slice(0,2),P(sx,0,z2).slice(0,2),o.c);
+   if(o.z<near)return;const a=P(x-w,h,z),b=P(x+w,0,z);ctx.fillStyle=o.c;ctx.fillRect(a[0],a[1],b[0]-a[0],b[1]-a[1]);
+   ctx.fillStyle='#1b2433';ctx.fillRect(a[0]+(b[0]-a[0])*.15,a[1]+(b[1]-a[1])*.12,(b[0]-a[0])*.7,(b[1]-a[1])*.3);
+   ctx.fillStyle='#fff6';ctx.fillRect(a[0],a[1]+(b[1]-a[1])*.62,b[0]-a[0],(b[1]-a[1])*.06)}
+  else if(o.t==='bar'){const a=P(x-1,1.25,o.z),b=P(x+1,.55,o.z);const bw=b[0]-a[0];for(let k=0;k<6;k++){ctx.fillStyle=k%2?'#fff':'#e8452c';ctx.fillRect(a[0]+bw*k/6,a[1],bw/6+.5,b[1]-a[1])}
+   ctx.fillStyle='#ddd';const f1=P(x-.9,0,o.z),f2=P(x+.85,0,o.z);ctx.fillRect(f1[0],a[1],Math.max(2,a[2]*.12),f1[1]-a[1]);ctx.fillRect(f2[0],a[1],Math.max(2,a[2]*.12),f2[1]-a[1])}
+  else{const p=P(x,1,o.z),r=Math.max(1.5,p[2]*.32),sq=Math.abs(Math.cos(G.z*.4+o.z));ctx.fillStyle='#ffd23f';ctx.beginPath();ctx.ellipse(p[0],p[1],r*Math.max(.2,sq),r,0,0,7);ctx.fill();ctx.strokeStyle='#b8860b';ctx.lineWidth=1;ctx.stroke()}});
+ const px=(G.x-1)*LW,base=P(px,0,0),top=P(px,G.jump,0),s=base[2],run=Math.sin(G.z*1.1);
+ ctx.fillStyle='#0005';ctx.beginPath();ctx.ellipse(base[0],base[1],s*.55,s*.16,0,0,7);ctx.fill();
+ const fx=top[0],fy=top[1];ctx.fillStyle='#2b3a67';ctx.fillRect(fx-s*.36,fy-s*.9-run*s*.12,s*.28,s*.9+run*s*.12);ctx.fillRect(fx+s*.08,fy-s*.9+run*s*.12,s*.28,s*.9-run*s*.12);
+ ctx.fillStyle='#fff';ctx.fillRect(fx-s*.38,fy-s*.12-run*s*.12,s*.32,s*.14);ctx.fillRect(fx+s*.06,fy-s*.12+run*s*.12,s*.32,s*.14);
+ ctx.fillStyle='#ff4a2b';ctx.fillRect(fx-s*.46,fy-s*1.85,s*.92,s*1);ctx.fillRect(fx-s*.62,fy-s*1.8+run*s*.15,s*.18,s*.75);ctx.fillRect(fx+s*.44,fy-s*1.8-run*s*.15,s*.18,s*.75);
+ ctx.fillStyle='#3a2318';ctx.fillRect(fx-s*.3,fy-s*2.45,s*.6,s*.62);ctx.fillStyle='#ffe14d';ctx.fillRect(fx-s*.34,fy-s*2.55,s*.68,s*.24);
+ coins.textContent=G.coins+' coins'}
+
+/* main loop */
+let last=performance.now(),spent=0,lastWord=-1,prevE=0,jaw=0,jawSet=-1;
+/* how open the jaw is right now: one flap per ~0.2 s of each spoken word, shut between words */
+function mouthOpen(i,e,wi){if(aud[i]&&!talkVid[i]){const [,st,en]=VOICE[i].words[wi];if(e<st||e>en+.02)return 0;const d=Math.max(.08,en-st),f=Math.max(1,Math.round(d/.2));return Math.abs(Math.sin(Math.PI*f*(e-st)/d))}
+ return Math.abs(Math.sin(Math.PI*((e*WPS)%1)))}
+const spentEl=document.getElementById('spent'),fmt=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;
+ if(!document.hidden)spent+=dt;spentEl.textContent=fmt(spent);document.querySelector('.tot').textContent=fmt(spent);
+ if(cur<REELS.length){const r=reels[cur];
+  if(!paused&&!gameVid[cur]&&cv.isConnected){step(dt);draw()}
+  let e=elapsed(),D=dur(cur);const m=med(cur),live=m&&!m.paused;
+  if(!live&&!paused&&e>=D){t0=now;e=0}
+  if(e<prevE-1&&cur===0&&!seen.has(1))hint.classList.add('show');prevE=e;
+  if(live)t0=now-e*1000;
+  const n=words[cur].length,wi=Math.max(0,Math.min(n-1,wordAt(cur,e)));
+  if(wi!==lastWord){lastWord=wi;const g=Math.floor(wi/3)*3;r.querySelector('.cap').innerHTML=words[cur].slice(g,g+3).map((w,k)=>g+k===wi?`<em>${esc(w)}</em>`:esc(w)).join(' ');const me=r.querySelector('.me');if(me)me.style.setProperty('--r',(wi%2?-3:3)+'deg')}
+  { const me=r.querySelector('.me');if(me){const tgt=paused?0:mouthOpen(cur,e,wi);jaw+=(tgt-jaw)*Math.min(1,dt*28);if(Math.abs(jaw-jawSet)>.01){jawSet=jaw;me.style.setProperty('--o',jaw.toFixed(3))}} }
+  r.querySelector('.bar i').style.width=Math.min(100,e/D*100)+'%'}
+ requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+
+/* active reel */
+function activate(i){if(i===cur)return;const pm=cur<REELS.length&&med(cur);pm&&pm.pause();prevE=0;reels[cur].classList.remove('paused');cur=i;seen.add(i);warm(i);paused=false;t0=performance.now();lastWord=-1;hint.classList.remove('show');
+ playCur();soundUI();pauseUI();
+ if(cur<REELS.length)mount();
+ chap.querySelectorAll('button').forEach((b,k)=>b.setAttribute('aria-current',k===cur))}
+chap.querySelector('button').setAttribute('aria-current','true');
+const watcher=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)activate(+e.target.dataset.i)}),{root:feed,threshold:.6});
+reels.forEach(r=>watcher.observe(r));
+
+/* gestures */
+let tapT=0,tapTimer,holdT,held=false;
+feed.addEventListener('pointerdown',e=>{if(e.target.closest('button,a,.end,.meta'))return;clearTimeout(holdT);holdT=setTimeout(()=>{if(!paused){held=true;togglePause()}},380)});
+const release=()=>{clearTimeout(holdT);if(held&&paused)togglePause()};
+feed.addEventListener('pointerup',release);feed.addEventListener('pointercancel',()=>{release();held=false});feed.addEventListener('pointerleave',release);
+feed.addEventListener('click',e=>{const r=e.target.closest('.reel');if(!r||r.classList.contains('end'))return;
+ const b=e.target.closest('button');
+ if(b){if(b.classList.contains('like'))like(r,!b.classList.contains('on'));
+  else if(b.classList.contains('rc'))openSheet(+r.dataset.i);
+  else if(b.classList.contains('share')){try{navigator.clipboard.writeText(location.href).then(()=>flash(b,'Copied'),()=>flash(b,'Copy failed'))}catch(_){flash(b,'Copy failed')}}
+  else if(b.classList.contains('save')){b.classList.toggle('on');b.setAttribute('aria-pressed',b.classList.contains('on'));flash(b,b.classList.contains('on')?'Saved':'Save')}
+  else if(b.classList.contains('follow')){document.querySelectorAll('.follow').forEach(f=>{f.classList.toggle('on');f.textContent=f.classList.contains('on')?'Following':'Follow'})}
+  return}
+ if(e.target.closest('.meta p')){e.target.classList.toggle('open');return}
+ const now=performance.now();
+ if(held){held=false;return}
+ if(now-tapT<300){clearTimeout(tapTimer);like(r,true);burst(r,e)}else tapTimer=setTimeout(()=>paused?togglePause():hasSound(cur)?setMuted(!muted):togglePause(),300);
+ tapT=now});
+function flash(b,txt){const s=b.querySelector('span'),o=s.dataset.o||s.textContent;s.dataset.o=o;s.textContent=txt;setTimeout(()=>{s.textContent=b.classList.contains('save')&&b.classList.contains('on')?'Saved':o},1200)}
+function like(r,on){const b=r.querySelector('.like');b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);b.querySelector('span').textContent=on?'Liked':'Like'}
+function burst(r,e){const box=r.getBoundingClientRect(),h=document.createElement('div');h.className='burst';h.innerHTML='<svg viewBox="0 0 24 24" fill="#ff3040"><path d="M12 21s-8-5-10-9.6C.4 7.8 2.8 4 6.6 4c2.2 0 3.7 1.3 4.6 2.6h1.6C13.7 5.3 15.2 4 17.4 4c3.8 0 6.2 3.8 4.6 7.4C20 16 12 21 12 21z"/></svg>';h.style.left=(e.clientX-box.left-48)+'px';h.style.top=(e.clientY-box.top-48)+'px';r.appendChild(h);setTimeout(()=>h.remove(),800)}
+function togglePause(){if(cur>=REELS.length)return;const r=reels[cur],v=med(cur);
+ if(!paused){frozen=elapsed();paused=true;v&&v.pause();gameVid[cur]&&gameVid[cur].pause()}else{paused=false;t0=performance.now()-frozen*1000;v&&v.play().catch(()=>{});gameVid[cur]&&gameVid[cur].play().catch(()=>{})}
+ r.classList.toggle('paused',paused);pauseUI()}
+function pauseUI(){const b=document.getElementById('pauseB');b.hidden=cur>=REELS.length;b.setAttribute('aria-label',paused?'Play':'Pause');document.getElementById('pauseIc').setAttribute('d',paused?'M8 5v14l11-7z':'M7 5h3.5v14H7zM13.5 5H17v14h-3.5z')}
+document.getElementById('pauseB').onclick=()=>togglePause();
+muteB.onclick=()=>setMuted(!muted);snd.onclick=()=>setMuted(false);
+
+/* receipts sheet */
+const sheet=document.getElementById('sheet');
+function openSheet(i){document.getElementById('sheetH').textContent='Receipts · '+REELS[i].tab;
+ document.getElementById('sheetB').innerHTML=REELS[i].receipts.map((c,k)=>`<div class="cm"><img src="${ME}" alt=""><div>${k===0?'<div class="pin">Pinned by creator</div>':''}<b>siddhant.gupta</b><small>${esc(c[0])}</small><p>${c[1]}</p></div></div>`).join('');
+ sheet.classList.add('open');sheet.setAttribute('aria-hidden','false');if(!paused)togglePause()}
+function closeSheet(){if(!sheet.classList.contains('open'))return;sheet.classList.remove('open');sheet.setAttribute('aria-hidden','true');if(paused)togglePause()}
+sheet.addEventListener('click',e=>{if(!e.target.closest('.panel'))closeSheet()});
+
+/* keys and wheel outside the phone */
+addEventListener('keydown',e=>{if(document.getElementById('ed').open)return;if(e.key==='Escape')return closeSheet();if(e.key==='m'){setMuted(!muted);return}if(e.key==='p'){togglePause();return}if(sheet.classList.contains('open'))return;
+ if(['ArrowDown','PageDown','j'].includes(e.key)||(e.key===' '&&e.target===document.body)){e.preventDefault();go(cur+1)}
+ else if(['ArrowUp','PageUp','k'].includes(e.key)){e.preventDefault();go(cur-1)}});
+let wheelLock=0;
+addEventListener('wheel',e=>{if(e.target.closest('.feed,.panel,dialog'))return;const n=performance.now();if(n<wheelLock||Math.abs(e.deltaY)<8)return;wheelLock=n+650;go(cur+(e.deltaY>0?1:-1))},{passive:true});
+const tick=()=>{const d=new Date();document.getElementById('clock').textContent=(d.getHours()%12||12)+':'+String(d.getMinutes()).padStart(2,'0')};tick();setInterval(tick,15000);
+mount();playCur();soundUI();
+
+
+/* fit the arrow into the free space right of the phone; hide it when there is too little */
+{ const ph=document.getElementById('phone'),dd=document.getElementById('doodle');
+  const ag=document.getElementById('agent'),af=document.getElementById('aiFoot');
+  const fit=()=>{const free=innerWidth-ph.getBoundingClientRect().right,wide=innerWidth>860;dd.hidden=!(wide&&free>=130);if(!dd.hidden)dd.style.width=Math.min(300,free-14)+'px';ag.hidden=!(wide&&free>=200);if(!ag.hidden)ag.style.width=Math.min(260,free-44)+'px';af.hidden=!(wide&&ag.hidden)};
+  addEventListener('resize',fit);const phRO=new ResizeObserver(fit);phRO.observe(ph);fit();
+}
+
+/* text version */
+const MD="# Siddhant Gupta\n\nEngineer turned marketer. Bengaluru, India.\n[writetosiddhant@gmail.com](mailto:writetosiddhant@gmail.com) \u00b7 [LinkedIn](https://www.linkedin.com/in/sidworks01) \u00b7 [Resume (PDF)](https://sidworks01.github.io/Siddhant_Resume_Dec2026_3.pdf)\n\nI build the product, sell it myself, and tell people about it.\n\n**Looking for:** technical growth, product marketing, a founder's office role with GTM ownership, or a customer-facing founding engineer role.\n\n## Technical foundations\n\nI'm an engineer first. I got into IIT Roorkee with a rank of 5,595 in JEE Advanced, out of about 1.2 million students who sit the JEE, after one week of focused study for an exam most people spend all of high school preparing for. In college I built products and did AI research, and that still shapes everything I do. I loved AI research, but college offered almost no opportunities for it, so I went out and found my own.\n\n- **[Cadingo](https://cadingo.com).** My bachelor's thesis, which I turned into a startup. I started with a text-to-CAD tool and grew it into a full mechanical design workflow: from one prompt plus human feedback, it produced the design, ran custom simulations and generated the manufacturing and assembly documents. I also built an MCP server that ran those workflows inside AutoCAD and ANSYS. I shelved it when AI models got much better at 3D modelling, even for engineering.\n\n- **Research papers.** I've written about 11 papers, 10 at main conferences, including 2 **NeurIPS** co-authorships and an oral presentation at **AACL**. Most came out of independent research I did alongside my degree, outside my major, and I'm first author on two of them.\n\n- **Cohere Labs** (NLP Community Lead since 2023). I led research projects under Expedition Aya on reasoning evaluation, AI-generated text detection and multilingual LLMs. I gave two talks at the Cohere ML Summer School: [Introduction to Transformers and the evolution of LLMs](https://www.youtube.com/watch?v=cAqv9QvUq6Y) in 2025, and [The Death of NLP?](https://www.youtube.com/watch?v=Jsey8KhmZP0) in 2026. I also built a DAG-based open-source agentic framework for the community and organised 50+ NLP talks and paper-reading sessions.\n\n- **MIT** (ML researcher). I built a JSON workflow framework that turns tasks into computation graphs, plus a subsystem that structures user insights into datasets for benchmarking LLM and multi-agent workflows.\n\n- **Observe.AI** (ML intern). I built and ran bias detection for LLMs across 18 models and 3,000+ contact-center transcripts using new fairness metrics, and improved the Auto-QA scoring pipeline, cutting misclassification by 12 to 18%. That work became two papers, at EMNLP Industry Track and ACL Findings.\n\n- **IIT Roorkee.** B.Tech, Mechanical & Production Engineering, class of 2026. I taught myself machine learning from my first semester and started research in my fifth.\n\n---\n\n## After college\n\nEngineering college gave me almost no exposure to the marketing, sales and operating side of a business, so I bet everything on learning it as fast as I could. For me, that meant turning down research roles and high-paying corporate jobs. I'll be honest: I started out with a lot of dreams, but somewhere along the way I figured out what I like and what I'm good at. I've always been fascinated by content creation and keeping customers happy, and those two things are still what get me out of bed.\n\nSix months of FAFO-ing taught me more about my strengths, weaknesses, how I work with people, and what genuinely excites me than four years of college ever did. I believe this has genuinely helped me communicate with a team much more clearly.\n\n### ==Storbit: the one I'm proudest of==\n\nHotel guest service app. Hotel managers wanted to hand off routine requests and keep their staff working efficiently. With Storbit, a guest scans the QR code in their room and picks what they need, and the request pings the right nearby staff member at the right time while the manager tracks it live.\n\nThe idea came to me one fine night. We shipped the MVP in a week and landed our first pilot within a month. I built the app and did the selling myself: I contacted about 200 hotels, cold calling managers (aiming for 20 calls a day, usually managing 8 to 10), running demos and sending every follow-up email. Along the way, I worked out who our ideal customer was, learned to handle objections, and reshaped the offer until it was hard to say no to. That got us ==3 customers on proper paying pilots==. I loved every part of it.\n\n### ==Creator series: the other thing I'm proud of==\n\n==Helping founders and creators scale with AI.== That's the whole idea. I share the AI workflows I actually use with creators and founders who need help making their own content, and I help founders use AI to grow their businesses. It's also how I'm building a network of creators and founders, which I believe will help me in the long run.\n\nMy method: I reverse-engineer the skills that matter, like studying hooks, content formats and niches, and analysing engagement and conversion rates. Then I turn each one into a skill in Claude Code, so it becomes a system anyone can reproduce instead of a lucky one-off.\n\nI've only just started, so this is your chance to follow me before it's cool.\n\n**Alongside it**\n- **YouTube Shorts.** Before starting my channel, I studied which niches work and which don't. Then I reverse-engineered talking-head, editing and animation styles and saved each one as a reusable workflow in Claude Code. Now I use them to make Roblox animation videos. Right now, I'm learning to tell stories efficiently, because that is what matters more.\n- **DevRel content.** I make AI-assisted technical explainers for a developer relations executive at a major tech company.\n\n### Other things I built after college\n\n- **Regulara.** I co-built an AI-native platform that collects and reviews evidence for DORA compliance. An industry veteran tested it end to end, and our proposals are out.\n- **Steel Aid.** An AI tool that estimates steel quantities and types from project inputs; I stopped when the operator stopped following through.\n- **Entrepreneur First, Spring 2026.** With a cofounder, I built a voice-assisted agent for HVAC technicians end to end, ran the cold email and LinkedIn outreach, and set up the CRM that kept follow-ups moving. We landed 2 SaaS pilots in our first month. After two months of working together, my cofounder and I parted ways.\n\n> **TL;DR for the founder reading this:**\n>\n> I'm exceptional at engineering and building AI systems. Over the next few years, I want to take ownership of marketing, sales and distribution while learning from an exceptional founder.\n>\n> Could your startup be the place where I do that?\n";
+const inl=t=>esc(t).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/==(.+?)==/g,'<mark class="gold">$1</mark>').replace(/_{3,}/g,'<span class="blank" aria-label="to fill in"></span>').replace(/\[([^\]]+)\]\(([^)\s]+)\)/g,(m,a,h)=>`<a href="${h}"${h.startsWith('http')?' target="_blank" rel="noopener"':''}>${a}</a>`);
+function mdHtml(src){let out='',list=false,para=[],quote=null;const endQ=()=>{if(quote){out+=`<blockquote class="note">${quote.join('\n').split(/\n\s*\n/).filter(Boolean).map(p=>`<p>${p.split('\n').map(inl).join('<br>')}</p>`).join('')}</blockquote>`;quote=null}};const flush=()=>{endQ();if(para.length){out+=`<p>${para.map(inl).join('<br>')}</p>`;para=[]}if(list){out+='</ul>';list=false}};
+ for(const l of src.split('\n')){const q=l.match(/^>\s?(.*)$/);if(q){if(!quote){flush();quote=[]}quote.push(q[1]);continue}endQ();const h=l.match(/^(#{1,3})\s+(.*)/),li=l.match(/^- (.*)/);
+  if(/^-{3,}\s*$/.test(l)){flush();out+='<hr>'}else if(h){flush();out+=`<h${h[1].length}>${inl(h[2])}</h${h[1].length}>`}else if(li){if(para.length){const p=para;para=[];out+=`<p>${p.map(inl).join('<br>')}</p>`}if(!list){out+='<ul>';list=true}out+=`<li>${inl(li[1])}</li>`}else if(!l.trim())flush();else{if(list){out+='</ul>';list=false}para.push(l)}}
+ flush();return out}
+const ed=document.getElementById('ed'),edbody=document.getElementById('edbody'),vPrev=document.getElementById('vPrev'),vRaw=document.getElementById('vRaw'),txtB=document.getElementById('txt');
+function view(raw){vPrev.setAttribute('aria-pressed',!raw);vRaw.setAttribute('aria-pressed',raw);edbody.innerHTML=raw?`<pre class="raw">${MD.trimEnd().split('\n').map(l=>`<span>${esc(l)||' '}</span>`).join('')}</pre>`:`<article class="md"><a class="pdf" href="https://sidworks01.github.io/Siddhant_Resume_Dec2026_3.pdf" target="_blank" rel="noopener" aria-label="Resume (PDF)"><svg viewBox="0 0 50 62" aria-hidden="true"><path d="M3 3h30l14 14v42H3z" fill="#fff" stroke="#1d1d1f" stroke-width="2.5" stroke-linejoin="round"/><path d="M33 3v14h14" fill="#ebe8e5" stroke="#1d1d1f" stroke-width="2.5" stroke-linejoin="round"/><path d="M10 24h22M10 30h28M10 36h24" stroke="#bdb8b3" stroke-width="2.5" stroke-linecap="round"/><rect x="9" y="43" width="32" height="12" rx="2" fill="#c2301a"/><text x="25" y="52.5" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="9" font-weight="800" fill="#fff">PDF</text></svg><span>Resume</span></a>${mdHtml(MD)}</article>`;edbody.scrollTop=0;edArrow()}
+const edDown=document.getElementById('edDown');let edDone=false;
+function edArrow(){edDone=false;edCheck()}
+function edCheck(){if(!edDone&&edbody.scrollTop+edbody.clientHeight>=edbody.scrollHeight-24)edDone=true;edDown.hidden=edDone}
+edbody.addEventListener('scroll',edCheck,{passive:true});
+edDown.onclick=()=>edbody.scrollBy({top:edbody.clientHeight*.8,behavior:'smooth'});
+let wasPaused=false;
+function openEd(){if(ed.open)return;view(false);wasPaused=paused;if(!paused)togglePause();try{ed.showModal()}catch(_){ed.setAttribute('open','')}vPrev.focus();edArrow()}
+txtB.onclick=openEd;vPrev.onclick=()=>view(false);vRaw.onclick=()=>view(true);
+document.getElementById('edClose').onclick=()=>ed.close();
+ed.addEventListener('close',()=>{if(paused&&!wasPaused)togglePause();if(location.hash==='#resume')history.replaceState(null,'',location.pathname+location.search);txtB.focus()});
+ed.addEventListener('click',e=>{if(e.target===ed)ed.close()});
+document.getElementById('edCopy').onclick=e=>{const b=e.currentTarget;try{navigator.clipboard.writeText(MD).then(()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1400)},()=>{b.textContent='Copy failed'})}catch(_){b.textContent='Copy failed'}};
+/* copy a ready prompt + the markdown resume for the visitor's AI agent */
+{ const PROMPT="Below is Siddhant Gupta's resume (from siddhantgupta.si). Read it as a hiring manager would.\n\nTell me honestly:\n1. What kind of role and team he'd be strongest in, and why.\n2. His three most convincing strengths, with the evidence.\n3. The biggest gaps or risks, and what you'd ask him in an interview to test them.\n4. A one-line verdict: would you take a call with him?\n\nIf I tell you about my company or the role, judge the fit for that specifically.\n\n---\n\n";
+  document.addEventListener('click',e=>{const b=e.target.closest('[data-ai]');if(!b)return;
+   const label=b.lastChild,orig=label.textContent,done=t=>{label.textContent=t;setTimeout(()=>label.textContent=orig,2200)};
+   try{navigator.clipboard.writeText(PROMPT+MD).then(()=>done('Copied. Paste it into your AI'),()=>done('Copy failed: use the text version'))}catch(_){done('Copy failed: use the text version')}});
+}
+
+const fromHash=()=>{if(location.hash==='#resume')openEd()};addEventListener('hashchange',fromHash);fromHash();
+}
+</script>
+
+<script>
+{ const pal=document.getElementById('pal'),pin=pal.querySelector('.pin');
+  const moods=['calm','wow','shades','love','angry','shy','stars'];let k=0;
+  /* entrance: climb (straining), lose grip (shocked), land dizzy, then wait for a click */
+  const T=[];const at=(ms,f)=>T.push(setTimeout(f,ms));
+  const endIntro=()=>{T.forEach(clearTimeout);T.length=0;pal.classList.remove('intro','dizzy');pal.dataset.mood=moods[k]};
+  if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
+    pal.dataset.mood='angry';pal.classList.add('intro');
+    at(2100,()=>pal.dataset.mood='wow');
+    at(2700,()=>{pal.dataset.mood='calm';pal.classList.add('dizzy')});
+    at(3400,()=>pal.classList.remove('intro'));
+    at(5400,endIntro);
+  }
+  pal.addEventListener('click',()=>{if(T.length)endIntro();k=(k+1)%moods.length;pal.dataset.mood=moods[k];pal.classList.add('used');
+    pin.classList.remove('pop');void pin.offsetWidth;pin.classList.add('pop')}); }
+</script>
+</body>
+</html>
