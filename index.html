@@ -125,7 +125,13 @@ section+section{border-top:1px solid var(--line)}
 .rows>div{display:grid;grid-template-columns:240px minmax(0,1fr);gap:6px 32px;padding:22px 0;border-top:1px solid var(--line)}
 .rows h3{font-size:20px}
 .rows .when{color:var(--mute);font-size:15px}
-.rows ul{margin:0;padding-left:20px}.tech{font-size:14.5px;color:var(--mute);margin:0 0 8px}.rows li{margin-bottom:6px}
+.rows ul{margin:0;padding-left:20px}
+.piv+.piv{margin-top:22px;padding-top:18px;border-top:1px dashed var(--line)}
+.piv h4{margin:0 0 8px;font-size:17px;line-height:1.35}
+.piv h4 span{font-weight:600;font-size:14px;color:var(--v);margin-left:8px;white-space:nowrap}
+a.demo{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px 0 14px;margin:0 0 10px;border-radius:999px;background:var(--v);color:var(--on);font-weight:700;font-size:15px;text-decoration:none}
+a.demo:hover{background:var(--ink);color:var(--bg)}
+a.demo svg{width:16px;height:16px;fill:currentColor}.tech{font-size:14.5px;color:var(--mute);margin:0 0 8px}.rows li{margin-bottom:6px}
 .rows .fig{font:800 30px/1 "Sofia Sans Condensed",sans-serif;color:var(--v);margin-top:10px}
 .rows .fig small{display:block;font:500 13.5px/1.35 "Instrument Sans",sans-serif;color:var(--mute);margin-top:4px}
 @media(max-width:700px){.rows>div{grid-template-columns:minmax(0,1fr)}}
@@ -220,7 +226,14 @@ footer p{margin:6px 0 0;font-size:17px}
     <div><div><h3><a href="https://regulara.vercel.app/">Regulara</a></h3><div class="when">Chief AI Officer · Aug – Dec 2026</div></div>
       <div><p class="tech">PostgreSQL, Google Cloud Document AI, Vertex AI, Gemini 2.5 Flash, HyDE, xBRL-CSV</p><ul><li>Co-built an AI-native DORA compliance platform for EU financial institutions. Clause filters, PostgreSQL full-text search and HyDE embeddings extract contract terms with page and clause citations.</li><li>Built an evaluation platform that uses reviewer corrections for retrieval-augmented in-context learning, ranks errors by override rate and replays recurring failures as regression tests across prompt and model versions.</li></ul></div></div>
     <div><div><h3><a href="https://www.cadingo.com">Cadingo</a> · <a href="https://www.joinef.com/">Entrepreneur First</a></h3><div class="when">CTO · Nov 2025 – Aug 2026</div><div class="fig">~1%<small>Entrepreneur First acceptance rate, S26 cohort</small></div></div>
-      <div><p class="tech">Python, FastAPI, Next.js, PostgreSQL, pgvector, Redis, LangGraph, BM25, Docker, AWS S3</p><ul><li>Built agentic RAG voice assistants that help HVAC technicians diagnose faults and retrieve equipment documentation.</li><li>Indexed HVAC manuals for hybrid retrieval and cached repeated queries to cut lookup latency.</li><li>Built an internal AI knowledge base and a CRM that automated lead management; landed 2 SaaS pilots in the first month.</li></ul></div></div>
+      <div>
+        <div class="piv"><h4>Pivot 1: HVAC voice assistant <span>2 pilots</span></h4><a class="demo" href="https://demo.cadingo.com/"><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg>Try the HVAC demo</a>
+          <p class="tech">Python, FastAPI, Next.js, PostgreSQL, pgvector, Redis, LangGraph, BM25, Docker, AWS S3</p>
+          <ul><li>Built an agentic RAG voice assistant that helps HVAC technicians diagnose faults using equipment manuals.</li><li>Combined BM25 and vector search with document-level memory management and caching for repeat queries.</li></ul></div>
+        <div class="piv"><h4>Pivot 2: Cadingo, faster quantity estimates for construction teams <span>1 pilot</span></h4><a class="demo" href="https://drive.google.com/file/d/1Uxzgc6M0b9G4aJ3oCzVkQYtvkv_YD_Cc/view?usp=sharing"><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg>Watch the Cadingo demo</a>
+          <p class="tech">Next.js, React, Vercel AI SDK, Claude, SVG, Three.js, C</p>
+          <ul><li>Used Claude tool calling to extract components and dimensions from construction drawings. A deterministic geometry engine validates the data and calculates quantities for steel, HVAC, electrical and plumbing work.</li><li>Built a cross-domain benchmark with data from industry professionals; the system reached <b class="k">~97% reliability</b>.</li></ul></div>
+      </div></div>
     <div><div><h3><a href="https://www.csail.mit.edu/">MIT CSAIL</a></h3><div class="when">ML Researcher · Nov 2025 – May 2026</div></div>
       <ul><li>Automated the conversion of user insights into JSON task graphs that encode subtasks and execution dependencies.</li><li>Generated LLM benchmarks from these graphs to test reasoning, task execution and multi-agent coordination.</li></ul></div>
     <div><div><h3><a href="https://cohere.com/research">Cohere Labs</a></h3><div class="when">NLP Community Lead · Jun 2023 – present</div><div class="fig">50+<small>NLP talks and paper-reading sessions organised</small></div></div>
@@ -236,9 +249,7 @@ footer p{margin:6px 0 0;font-size:17px}
   <div class="head"><h2>Projects</h2></div>
   <div class="rows">
     <div><div><h3>T-RAG</h3><div class="when">Conversational search over call transcripts · Observe.AI, Inter IIT Tech Meet</div></div>
-      <div><p class="tech">Co-created the challenge's top-rated dataset, still in use at Observe.AI. Paper in preparation.</p><ul><li>Indexed spans by causal score and grouped call turns by LLM-tagged events, sentiment and escalations.</li><li>Built a multi-hop query planner with session memory for follow-ups. Label filters removed <b class="k n">95% of candidate chunks</b> before vector retrieval and top-k reranking.</li><li>Compared against four dense and hybrid baselines (FAISS, BM25, reciprocal rank fusion). Multi-hop accuracy reached <b class="k n">97% on initial questions</b> and <b class="k n">91% on follow-ups</b>, and it flagged <b class="k n">95% of out-of-scope</b> initial questions.</li></ul></div></div>
-    <div><div><h3>Steel Aid</h3><div class="when">Steel quantity estimation · Sep – Nov 2026</div></div>
-      <div><p class="tech">Next.js, React, Vercel AI SDK, Claude, SVG, Three.js, C</p><ul><li>Built a Claude tool-calling pipeline that extracts steel members and dimensions from engineering drawings; a deterministic geometry engine validates the model and calculates steel quantities.</li><li>Streamed JSON updates over Server-Sent Events to render 2D plans in SVG and 3D models in Three.js, and generated the Excel bill of quantities from the same JSON model.</li></ul></div></div>
+      <div><p class="tech">Co-created the challenge's top-rated dataset, still in use at Observe.AI. Paper in preparation.</p><ul><li>Indexed spans by causal score and grouped call turns by LLM-tagged events, sentiment and escalations.</li><li>Built a multi-hop planner with session memory. Label filters cut <b class="k n">95% of candidate chunks</b> before vector retrieval and top-k reranking.</li><li>Compared against four dense and hybrid baselines (FAISS, BM25, reciprocal rank fusion). Multi-hop accuracy reached <b class="k n">97% on initial questions</b> and <b class="k n">91% on follow-ups</b>, and it flagged <b class="k n">95% of out-of-scope</b> initial questions.</li></ul></div></div>
     <div><div><h3><a href="https://cadingo.com/">Cadingo</a></h3><div class="when">B.Tech thesis · Jul 2025 – May 2026</div></div>
       <ul><li>Built a text-to-CAD copilot that turns prompts into mechanical designs, takes in engineer feedback and generates manufacturing and assembly documentation.</li><li>Connected the copilot to an MCP server for AutoCAD drafting and custom ANSYS simulations.</li></ul></div>
   </div>
@@ -253,9 +264,9 @@ footer p{margin:6px 0 0;font-size:17px}
   </div>
   <div>
     <div class="head"><h2>Toolkit</h2></div>
-    <h3>ML, agents and training</h3>
+    <h3>AI engineering</h3>
     <ul class="tags"><li>PyTorch</li><li>SFT</li><li>RLHF</li><li>GRPO</li><li>PEFT</li><li>TRL</li><li>vLLM</li><li>FlashAttention</li><li>xFormers</li><li>Triton</li><li>bitsandbytes</li><li>ONNX Runtime</li><li>RAG</li><li>LangGraph</li><li>MCP</li><li>Pipecat</li><li>LiveKit</li><li>Whisper</li><li>JEV</li><li>NumPy</li><li>pandas</li><li>scikit-learn</li><li>librosa</li><li>NLTK</li><li>OpenCV</li></ul>
-    <h3>Software</h3>
+    <h3>Software engineering</h3>
     <ul class="tags"><li>Python</li><li>C++</li><li>FastAPI</li><li>Next.js</li><li>PostgreSQL</li><li>Redis</li><li>Docker</li><li>AWS S3</li><li>Google Cloud SDK</li><li>Vertex AI</li></ul>
     <h3>Coursework</h3>
     <ul class="tags"><li>Stanford CS229</li><li>Stanford CS231n</li><li>Deep Learning Specialization</li><li>Data Structures</li><li>Data Mining</li><li>Linear Algebra</li><li>Probability and Statistics</li></ul>
